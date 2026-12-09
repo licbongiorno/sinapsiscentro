@@ -60,6 +60,7 @@
     mapa = generarLaberinto(NIVELES[nivel]);
     jugador = { x: 1, y: 1 };
     pasosNivel = 0;
+    llego = false;
     render();
   }
 
@@ -68,12 +69,16 @@
     return mapa[y][x] !== "#";
   }
 
+  let llego = false; // evita sumar dos veces si se sale y se vuelve a la meta durante la transición
   function mover(dx, dy) {
+    if (llego) return;
     const nx = jugador.x + dx, ny = jugador.y + dy;
     if (!esLibre(nx, ny)) return;
     jugador = { x: nx, y: ny };
     pasosNivel += 1;
     if (mapa[ny][nx] === "E") {
+      llego = true;
+      render();
       const puntos = Math.max(15, 60 - pasosNivel);
       puntajeTotal += puntos;
       GameEngine.sumarPuntos(puntos);
@@ -86,7 +91,11 @@
 
   function render() {
     const grande = mapa[0].length > 13;
-    const tam = grande ? 22 : mapa[0].length > 9 ? 26 : 34;
+    // Tamaño de celda según el ancho disponible: el nivel 4 (17 celdas por
+    // lado) medía 406 px y desbordaba la pantalla de un celular de 390 px.
+    const columnas = mapa[0].length;
+    const disponible = Math.min(window.innerWidth, 480) - 28;
+    const tam = Math.max(14, Math.min(34, Math.floor((disponible - (columnas - 1) * 2) / columnas)));
     contenedor.innerHTML = `
       <div style="text-align:center;">
         <p style="color:var(--text-mid);font-size:0.85rem;margin-bottom:10px;">Nivel ${nivel + 1} de ${NIVELES.length} · ${pasosNivel} pasos</p>
@@ -97,7 +106,7 @@
             if (c === "#") fondo = "var(--teal-deep)";
             if (c === "E") { contenido = "🚩"; fondo = "#d6f5df"; }
             if (esJugador) contenido = "🧍";
-            return `<div style="width:${tam}px;height:${tam}px;background:${fondo};display:flex;align-items:center;justify-content:center;font-size:${grande ? 0.7 : 1}rem;border-radius:3px;">${contenido}</div>`;
+            return `<div style="width:${tam}px;height:${tam}px;background:${fondo};display:flex;align-items:center;justify-content:center;font-size:${Math.max(0.6, tam / 34)}rem;border-radius:3px;">${contenido}</div>`;
           }).join("")).join("")}
         </div>
         <div style="display:grid;grid-template-columns:repeat(3,50px);gap:6px;justify-content:center;">
@@ -115,10 +124,10 @@
   }
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowUp") mover(0, -1);
-    if (e.key === "ArrowDown") mover(0, 1);
-    if (e.key === "ArrowLeft") mover(-1, 0);
-    if (e.key === "ArrowRight") mover(1, 0);
+    const DIR = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+    if (!DIR) return;
+    e.preventDefault(); // sin esto las flechas también desplazaban la página
+    mover(DIR[0], DIR[1]);
   });
 
   nuevoNivel();

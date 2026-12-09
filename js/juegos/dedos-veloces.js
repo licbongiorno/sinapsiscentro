@@ -18,8 +18,11 @@
     contenedor.innerHTML = `<p style="text-align:center;color:var(--text-mid);font-size:0.85rem;margin-bottom:14px;">Nivel ${nivel - 1} — memorizá, cada vez más rápido</p>${grid()}`;
     let i = 0;
     const velocidad = Math.max(280, 650 - nivel * 25);
+    const pintar = (activo) => { contenedor.innerHTML = `<p style="text-align:center;color:var(--text-mid);font-size:0.85rem;margin-bottom:14px;">Nivel ${nivel - 1}</p>${grid(activo)}`; };
     const intervalo = setInterval(() => {
-      contenedor.querySelector(`[data-i]`) && (contenedor.innerHTML = `<p style="text-align:center;color:var(--text-mid);font-size:0.85rem;margin-bottom:14px;">Nivel ${nivel - 1}</p>${grid(secuencia[i])}`);
+      pintar(secuencia[i]);
+      // apagado breve: si el mismo cuadro se repite, ahora se ven dos destellos
+      setTimeout(() => { if (mostrando) pintar(-1); }, velocidad * 0.65);
       i += 1;
       if (i >= secuencia.length) {
         clearInterval(intervalo);
@@ -31,11 +34,12 @@
   function render() {
     contenedor.innerHTML = `<p style="text-align:center;color:var(--text-mid);font-size:0.85rem;margin-bottom:14px;">Repetí el orden</p>${grid()}`;
     contenedor.querySelectorAll("[data-i]").forEach(btn => btn.addEventListener("click", () => {
+      if (mostrando) return;
       const i = Number(btn.dataset.i);
       entrada.push(i);
       const pos = entrada.length - 1;
-      if (secuencia[pos] !== i) { GameEngine.restarVida(); nivel = 2; secuencia = []; setTimeout(siguienteNivel, 600); return; }
-      if (entrada.length === secuencia.length) { GameEngine.sumarPuntos(nivel * 4); nivel += 1; setTimeout(siguienteNivel, 500); }
+      if (secuencia[pos] !== i) { mostrando = true; GameEngine.restarVida(); nivel = 2; secuencia = []; setTimeout(siguienteNivel, 600); return; }
+      if (entrada.length === secuencia.length) { mostrando = true; GameEngine.sumarPuntos(nivel * 4); nivel += 1; setTimeout(siguienteNivel, 500); }
     }));
   }
 

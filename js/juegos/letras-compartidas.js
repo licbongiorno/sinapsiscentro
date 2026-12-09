@@ -54,7 +54,7 @@
     contenedor.innerHTML = `
       <div style="width:min(94vw,480px);margin:0 auto;">
         <div style="background:white;border:2px solid var(--teal-pale);border-radius:var(--r);padding:20px;min-height:140px;font-size:1.05rem;line-height:1.7;color:var(--text);">
-          ${palabras.join(" ")}<span style="opacity:0.3;">▌</span>
+          ${GameEngine.escapar(palabras.join(" "))}<span style="opacity:0.3;">▌</span>
         </div>
         <p style="text-align:center;font-size:0.78rem;color:var(--text-soft);margin:10px 0 16px;">${palabras.length - 1} / ${LIMITE_PALABRAS} palabras agregadas</p>
         <div style="display:flex;gap:8px;">

@@ -14,13 +14,13 @@
     let listo = false, inicio = 0;
     const espera = 1000 + Math.random() * 2000;
     setTimeout(() => {
-      listo = true; inicio = Date.now();
+      listo = true; inicio = GameEngine.ahora();
       zona.style.background = "#e0c040";
       zona.textContent = "¡YA!";
     }, espera);
     zona.addEventListener("click", () => {
       if (!listo) { zona.style.background = "#e06060"; zona.textContent = "Muy pronto 😅"; setTimeout(nuevaRonda, 800); return; }
-      const ms = Date.now() - inicio;
+      const ms = GameEngine.ahora() - inicio;
       GameEngine.sumarPuntos(Math.max(5, Math.round(350 - ms / 3)));
       zona.textContent = `${ms} ms`;
       setTimeout(nuevaRonda, 700);

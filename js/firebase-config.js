@@ -35,8 +35,13 @@ const firebaseConfig = {
 
 // Sólo inicializamos si ya se completaron los datos reales, para no
 // tirar un error en consola apenas se abre la página sin configurar.
-if (firebaseConfig.apiKey !== "TU_API_KEY") {
-  firebase.initializeApp(firebaseConfig);
+// Si el CDN de Firebase no cargó (bloqueador de anuncios, red filtrada,
+// sin conexión), `firebase` no existe: seguimos en modo invitado sin romper.
+if (typeof firebase === "undefined") {
+  console.warn("firebase-config.js: el SDK de Firebase no cargó — se sigue en modo invitado.");
+} else if (firebaseConfig.apiKey !== "TU_API_KEY") {
+  try { if (!firebase.apps.length) firebase.initializeApp(firebaseConfig); }
+  catch (e) { console.warn("firebase-config.js: no se pudo inicializar Firebase", e); }
 } else {
   console.warn("firebase-config.js: todavía tiene los datos de ejemplo. Completalo con tu proyecto real para activar el login.");
 }

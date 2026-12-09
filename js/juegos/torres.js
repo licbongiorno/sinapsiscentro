@@ -24,6 +24,7 @@
   }
 
   function clicTorre(i) {
+    if (torres[2].length === 3) return; // ya resuelto: no seguir moviendo mientras aparece el final
     if (seleccion === null) {
       if (torres[i].length === 0) return;
       seleccion = i; render();

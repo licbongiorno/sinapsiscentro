@@ -4,8 +4,10 @@
  * Abre las páginas del repositorio en Chromium (Playwright) y falla si:
  *  - alguna página lanza un error de JavaScript no capturado;
  *  - aparece desplazamiento horizontal en celular (390 px);
- *  - un enlace de WhatsApp no apunta al número del centro;
- *  - un juego del catálogo marcado como disponible no carga o rompe.
+ *  - un enlace de WhatsApp no apunta al número del centro (salvo el
+ *    crédito de diseño web, .nb-credit, que va a otro número a propósito);
+ *  - un juego del catálogo marcado como disponible no carga, rompe o no
+ *    llega a mostrar su pantalla final.
  *
  * No necesita servidor: sirve los archivos del repo desde disco
  * interceptando un dominio ficticio (http://sinapsis.test).
@@ -72,11 +74,19 @@ async function revisar(ctx, url, { juego } = {}) {
         return !area || area.hidden || !c || c.children.length === 0;
       });
       if (vacio) errores.push("el juego no dibujó nada en #jgContenedor");
+      // La pantalla final también tiene que abrir sin errores (XP, logros, ranking, enlace al servicio).
+      const fin = await p.evaluate(() => {
+        if (typeof GameEngine === "undefined") return "sin motor";
+        GameEngine.terminar({ puntaje: 10, exito: true, mensaje: "prueba" });
+        const o = document.getElementById("geFin");
+        return o && !o.hidden && document.getElementById("geJugarDeNuevo") ? "" : "la pantalla final no se mostró";
+      });
+      if (fin) errores.push(fin);
     }
     const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
     if (ancho > 392) errores.push(`desborde horizontal: ${ancho}px en 390px`);
     const malos = await p.evaluate((tel) =>
-      [...document.querySelectorAll('a[href*="wa.me/"]')].map((a) => a.href).filter((h) => !h.includes("wa.me/" + tel)), TEL);
+      [...document.querySelectorAll('a[href*="wa.me/"]:not(.nb-credit)')].map((a) => a.href).filter((h) => !h.includes("wa.me/" + tel)), TEL);
     if (malos.length) errores.push("WhatsApp con otro número: " + malos[0]);
   } catch (e) {
     errores.push("carga: " + e.message.split("\n")[0]);

@@ -6,7 +6,7 @@ lista para Firebase. Funciona **hoy**, sin configurar nada, guardando
 todo en el dispositivo — y está preparada para pasar a Firestore el
 día que quieras progreso multi-dispositivo y ranking global real.
 
-## Los 120 juegos están completos y jugables
+## Los juegos están completos y jugables
 
 Las 120 ideas originales del documento ya tienen su mecánica
 implementada y funcionando — diez juegos por cada una de las 12
@@ -82,6 +82,28 @@ link "🎮 Juegos" agregado al menú.
 │   ├── game-engine.js         ← Motor común (HUD, puntos, vidas, sonido, guardado)
 │   └── juegos/                ← 120 archivos, uno por juego
 ```
+
+## Novedades de diciembre 2026
+
+- **255 juegos**: se sumaron cinco mecánicas nuevas (marcadas con la
+  etiqueta "Nuevo" en el portal): *Uno atrás* (memoria de trabajo tipo
+  n-back), *Unir en orden* (1-A-2-B…), *¿Qué hora es?* (reloj de agujas),
+  *El vuelto justo* (cálculo con dinero) y *Rompecabezas deslizante*.
+- **Pausa de verdad**: el motor envuelve `setTimeout`, `setInterval` y
+  `requestAnimationFrame`, así el tiempo de cada juego se congela en pausa
+  (antes los obstáculos seguían cayendo debajo del cartel). También pausa
+  solo al cambiar de pestaña o de app, y con `Esc` o `P`.
+- **Anti doble toque**: en las preguntas con opciones (`.jg-opcion`) sólo
+  cuenta el primer toque hasta que aparecen las opciones nuevas; una
+  ficha que ya sumó o restó no vuelve a contar.
+- `GameEngine.ahora()` (reloj que no avanza en pausa, para tiempos de
+  reacción) y `GameEngine.escapar(texto)` (para mostrar lo que escribe la
+  persona sin interpretarlo como HTML).
+- Portal: filtros dentro de cada categoría (para chicos, fáciles,
+  desafiantes), edad mínima en cada tarjeta, búsqueda sin tildes y enlaces
+  directos por categoría (`juegos.html#memoria`).
+- Al terminar una partida aparece un único enlace discreto al servicio del
+  centro relacionado con la categoría (evento GA4 `juego_puente_servicio`).
 
 ## Cómo funciona el motor (`game-engine.js`)
 

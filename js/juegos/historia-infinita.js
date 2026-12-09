@@ -20,7 +20,7 @@
     contenedor.innerHTML = `
       <div style="width:min(94vw,480px);margin:0 auto;">
         <div style="background:white;border:2px solid var(--teal-pale);border-radius:var(--r);padding:20px;min-height:140px;font-size:1rem;line-height:1.7;color:var(--text);">
-          ${oraciones.join(" ")}<span style="opacity:0.3;">▌</span>
+          ${GameEngine.escapar(oraciones.join(" "))}<span style="opacity:0.3;">▌</span>
         </div>
         <div class="lector-fila" style="justify-content:center;margin-top:8px;">${Lector.boton(oraciones.join(" "))}</div>
         <p style="text-align:center;font-size:0.78rem;color:var(--text-soft);margin:2px 0 16px;">${oraciones.length - 1} / ${LIMITE} aportes</p>
