@@ -18,11 +18,11 @@ const LOGO = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(ROOT, 'log
 const limpiar = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ').trim();
 
 function datos(html) {
-  const ilu = html.match(/class="svc-hero-art" src="img\/ilustraciones\/([a-z0-9-]+)\.svg/);
+  const ilu = html.match(/class="svc-hero-art" src="img\/ilustraciones\/([a-z0-9-]+)\.(svg|webp)/);
   const h1 = html.match(/<h1 class="svc-title">([\s\S]*?)<\/h1>/);
   const tag = html.match(/<div class="svc-tag">([\s\S]*?)<\/div>/);
   if (!ilu || !h1) return null;
-  return { ilu: ilu[1], titulo: limpiar(h1[1]), tag: tag ? limpiar(tag[1]) : '' };
+  return { ilu: ilu[1], ext: ilu[2], titulo: limpiar(h1[1]), tag: tag ? limpiar(tag[1]) : '' };
 }
 
 const tpl = (d, svg) => `<!doctype html><html><head><meta charset="utf-8">
@@ -41,7 +41,7 @@ h1{font:700 52px/1.12 'Playfair Display',serif;color:#1f2a33;margin-top:14px}
 .chips{position:absolute;left:84px;bottom:56px;display:flex;gap:12px}
 .chip{background:#fffdf8;border:2px solid #ddd5c5;border-radius:999px;padding:9px 20px;font:700 19px Nunito;color:#4a4a3a}
 .ilu{position:absolute;right:70px;top:115px;width:400px;height:400px;border-radius:50%;background:#fbf8f2;border:2px solid #d9d2c3;box-shadow:0 18px 44px rgba(44,42,34,.12);display:grid;place-items:center}
-.ilu svg{width:350px;height:350px}
+.ilu svg{width:350px;height:350px}.ilu img{width:396px;height:396px;border-radius:50%}
 </style></head><body><div class="b1"></div><div class="b2"></div>
 <div class="marca"><div class="mk"><img src="${LOGO}"></div><div><div class="nm">CENTRO SINAPSIS</div><div class="sb">CONEXIONES QUE IMPORTAN</div></div></div>
 <div class="tx"><div class="tag">${d.tag}</div><h1 id="t">${d.titulo}</h1></div>
@@ -59,7 +59,10 @@ h1{font:700 52px/1.12 'Playfair Display',serif;color:#1f2a33;margin-top:14px}
     let html = fs.readFileSync(ruta, 'utf8');
     const d = datos(html);
     if (!d) continue;
-    const svg = fs.readFileSync(path.join(ROOT, 'img/ilustraciones', d.ilu + '.svg'), 'utf8').replace(/ width="300" height="300"/, '');
+    const arch = path.join(ROOT, 'img/ilustraciones', d.ilu + '.' + d.ext);
+    const svg = d.ext === 'webp'
+      ? `<img src="data:image/webp;base64,${fs.readFileSync(arch).toString('base64')}">`
+      : fs.readFileSync(arch, 'utf8').replace(/ width="300" height="300"/, '');
     await pg.setContent(tpl(d, svg), { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
     // achica el título hasta que entre en 3 líneas y no pise los chips

@@ -209,7 +209,14 @@ def svg_file(nombre):
 # Ilustraciones con personas, dibujadas a mano en SVG (figuras con volumen,
 # ropa y sombreado) en lugar del ícono de Phosphor: los íconos de personas se
 # veían como "palitos". El script las conserva tal cual y no las regenera.
-A_MANO = {"kinesiologia", "ejercicio-mayores", "tdah-adultos"}
+A_MANO = {"ejercicio-mayores", "tdah-adultos"}
+
+# Ilustraciones editoriales en WebP (escenas con personas, generadas aparte y
+# retocadas a mano): reemplazan al SVG del mismo nombre. El script no las toca.
+EDITORIALES = {"psicologia", "psicopedagogia", "terapia-ocupacional", "estimulacion-cognitiva",
+               "evaluacion-ados", "evaluacion-neurocognitiva", "psicodiagnostico", "orientacion-vocacional",
+               "alfabetizacion", "kinesiologia", "autismo", "equipo", "estimulacion-temprana",
+               "fonoaudiologia", "talleres"}
 
 
 def alt_de(nombre):
@@ -245,6 +252,8 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     vigentes = set()
     for nombre in ILUSTRACIONES:
+        if nombre in EDITORIALES:
+            continue  # se usa la versión editorial en WebP
         vigentes.add(nombre + ".svg")
         if nombre in A_MANO:
             continue  # ilustración dibujada a mano: no se regenera
