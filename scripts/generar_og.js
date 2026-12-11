@@ -3,7 +3,8 @@
 // (y el "image" del JSON-LD) en esa página. Es idempotente.
 // La plantilla (scripts/plantilla_paginas.py) usa img/og/<página>.jpg si existe,
 // así que regenerar las páginas no pierde la imagen.
-// Uso: node scripts/generar_og.js
+// Uso: node scripts/generar_og.js            (todas)
+//      node scripts/generar_og.js a.html b.html   (solo esas páginas)
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -48,7 +49,8 @@ h1{font:700 52px/1.12 'Playfair Display',serif;color:#1f2a33;margin-top:14px}
 <div class="ilu">${svg}</div></body></html>`;
 
 (async () => {
-  const archivos = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+  const pedidas = process.argv.slice(2).map(f => path.basename(f));
+  const archivos = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && (!pedidas.length || pedidas.includes(f)));
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
   let n = 0;
