@@ -265,6 +265,8 @@
       // Ctrl/Cmd+clic o clic medio: respetar la intención de abrir el enlace directo.
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
+      // Si está el asistente de turno (js/turno-wa.js), lo usa: arma el mensaje paso a paso.
+      if (window.SinapsisTurno) { window.SinapsisTurno.abrir(a); return; }
       if (panelAbierto) cerrarSelector(); else abrirSelector(a);
     });
   });
