@@ -347,18 +347,23 @@ footer.svc-footer .svc-footer-contacto { margin-bottom: 8px; color: rgba(255,255
   gap: 56px; align-items: center;
 }
 .svc-hero-art {
-  width: 260px; height: 260px; display: block;
+  width: 260px; height: 260px; display: block; border-radius: 50%;
   filter: drop-shadow(0 18px 40px rgba(0,0,0,0.28));
-  animation: svc-art-in 0.9s var(--easing) both 0.15s;
+  /* Halo de luz en anillos: el disco "se apoya" en el fondo oscuro, como una
+     sinapsis encendida; y flota apenas, para que la portada respire. */
+  box-shadow: 0 0 0 10px rgba(126,214,228,0.07), 0 0 0 24px rgba(126,214,228,0.035), 0 0 90px 12px rgba(42,174,194,0.24);
+  animation: svc-art-in 0.9s var(--easing) both 0.15s, svc-art-flota 7s ease-in-out 1.2s infinite;
 }
 @keyframes svc-art-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes svc-art-flota { 50% { translate: 0 -8px; } }
 @media (max-width: 860px) {
   .svc-hero--ilustrada .svc-hero-inner { grid-template-columns: minmax(0, 1fr) 170px; gap: 28px; }
   .svc-hero-art { width: 170px; height: 170px; }
 }
 @media (max-width: 640px) {
   .svc-hero--ilustrada .svc-hero-inner { grid-template-columns: 1fr; gap: 0; }
-  .svc-hero-art { order: -1; width: 112px; height: 112px; margin: -6px 0 18px; }
+  .svc-hero-art { order: -1; width: 112px; height: 112px; margin: -6px 0 18px;
+    box-shadow: 0 0 0 6px rgba(126,214,228,0.08), 0 0 0 13px rgba(126,214,228,0.04), 0 0 40px 6px rgba(42,174,194,0.22); }
 }
 @media (prefers-reduced-motion: reduce) { .svc-hero-art { animation: none; } }
 

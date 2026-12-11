@@ -151,7 +151,7 @@ ILUSTRACIONES = {
     "estimulacion-temprana": ("baby", "plant", "durazno", "Ilustración de estimulación temprana: un bebé y un brote"),
     "estimulacion-cognitiva": ("brain", "lightbulb", "salvia", "Ilustración de estimulación cognitiva: un cerebro y una lamparita"),
     "alfabetizacion": ("text-aa", "pencil-simple", "durazno", "Ilustración de alfabetización: letras y un lápiz"),
-    "kinesiologia": ("person-simple-walk", "barbell", "salvia", "Ilustración de kinesiología: una persona caminando y una pesa"),
+    "kinesiologia": ("person-simple-walk", "barbell", "salvia", "Ilustración de kinesiología: una mujer mayor hace ejercicio sentada en una pelota terapéutica con una banda elástica"),
     "equipo": ("users-three", "handshake", "durazno", "Ilustración del equipo profesional: tres personas y un apretón de manos"),
     "historia": ("plant", "calendar-check", "salvia", "Ilustración de nuestra historia: una planta que crece y un calendario"),
     "obras-sociales": ("identification-card", "shield-check", "durazno", "Ilustración de coberturas: una credencial y un escudo de protección"),
@@ -191,10 +191,10 @@ ILUSTRACIONES = {
     "senales-bebe": ("baby", "eye", "durazno", "Ilustración de señales de alerta en el desarrollo del bebé: un bebé y un ojo atento"),
     "atencion-clase": ("chalkboard-teacher", "target", "salvia", "Ilustración de problemas de atención en clase: un pizarrón y un objetivo"),
     "selectividad": ("plant", "smiley", "durazno", "Ilustración de selectividad alimentaria: un brote que crece y una carita, como probar alimentos nuevos de a poco"),
-    "tdah-adultos": ("person", "clock", "salvia", "Ilustración de TDAH en adultos: una persona y un reloj"),
+    "tdah-adultos": ("person", "clock", "salvia", "Ilustración de TDAH en adultos: una persona adulta pensativa rodeada de ideas, una lista y un reloj"),
     "anticipacion": ("calendar-check", "list-checks", "durazno", "Ilustración de anticipación en autismo: un calendario y una lista de pasos"),
     "estimulacion-casa": ("lightbulb", "house-line", "salvia", "Ilustración de estimulación cognitiva en casa: una lamparita y una casa"),
-    "ejercicio-mayores": ("person-simple-tai-chi", "heart", "durazno", "Ilustración de ejercicio en adultos mayores: una persona haciendo ejercicio y un corazón"),
+    "ejercicio-mayores": ("person-simple-tai-chi", "heart", "durazno", "Ilustración de ejercicio en adultos mayores: un hombre mayor estira los brazos con mancuernas livianas"),
 }
 
 
@@ -204,6 +204,12 @@ def svg_file(nombre):
     lado = "der" if semilla % 2 == 0 else "izq"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="{alt}">'
             f'<title>{alt}</title>{spot(principal, secundario, acento, semilla, lado)}</svg>\n')
+
+
+# Ilustraciones con personas, dibujadas a mano en SVG (figuras con volumen,
+# ropa y sombreado) en lugar del ícono de Phosphor: los íconos de personas se
+# veían como "palitos". El script las conserva tal cual y no las regenera.
+A_MANO = {"kinesiologia", "ejercicio-mayores", "tdah-adultos"}
 
 
 def alt_de(nombre):
@@ -216,11 +222,11 @@ ICONOS = {
     # tarjetas de servicios
     "psicopedagogia": "book-open-text", "psicologia": "chats-circle", "terapia-ocupacional": "hand-heart",
     "fonoaudiologia": "ear", "estimulacion-temprana": "baby", "estimulacion-cognitiva": "brain",
-    "alfabetizacion": "text-aa", "kinesiologia": "person-simple-walk", "psicodiagnostico": "file-magnifying-glass",
+    "alfabetizacion": "text-aa", "kinesiologia": "heartbeat", "psicodiagnostico": "file-magnifying-glass",
     "evaluacion-ados": "clipboard-text", "evaluacion-neurocognitiva": "head-circuit",
     "orientacion-vocacional": "compass", "aptos": "seal-check",
     # "Para quién"
-    "ninos": "baby", "adolescentes": "student", "adultos": "person", "familias": "users-three",
+    "ninos": "baby", "adolescentes": "student", "adultos": "user", "familias": "users-three",
     # "El centro que necesitabas"
     "escuela": "chalkboard-teacher", "mente": "brain", "espectro": "infinity",
     # "Por qué elegirnos"
@@ -239,8 +245,10 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     vigentes = set()
     for nombre in ILUSTRACIONES:
+        vigentes.add(nombre + ".svg")
+        if nombre in A_MANO:
+            continue  # ilustración dibujada a mano: no se regenera
         with open(os.path.join(OUT, nombre + ".svg"), "w", encoding="utf-8") as f:
             f.write(svg_file(nombre))
-        vigentes.add(nombre + ".svg")
     sobrantes = [f for f in os.listdir(OUT) if f.endswith(".svg") and f not in vigentes]
     print(f"{len(vigentes)} ilustraciones en img/ilustraciones/" + (f" — sin uso: {sobrantes}" if sobrantes else ""))
