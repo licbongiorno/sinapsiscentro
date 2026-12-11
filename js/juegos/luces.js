@@ -18,17 +18,20 @@
       </div>`;
     if (!mostrando) {
       contenedor.querySelectorAll("[data-i]").forEach(btn => btn.addEventListener("click", () => {
+        if (mostrando) return; // ya se resolvió: ignorar toques extra hasta la nueva ronda
         const i = Number(btn.dataset.i);
         flash(i, 150);
         entrada.push(i);
         const pos = entrada.length - 1;
         if (secuencia[pos] !== i) {
+          mostrando = true;
           GameEngine.restarVida();
           entrada = []; secuencia = [];
           setTimeout(siguienteNivel, 700);
           return;
         }
         if (entrada.length === secuencia.length) {
+          mostrando = true;
           GameEngine.sumarPuntos(secuencia.length * 4);
           setTimeout(siguienteNivel, 500);
         }

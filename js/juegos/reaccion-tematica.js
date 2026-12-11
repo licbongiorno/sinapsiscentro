@@ -20,9 +20,12 @@
         <p style="text-align:center;color:var(--text-mid);margin-bottom:20px;">Ronda ${ronda + 1} de ${total} — ${banco.textoEspera || "esperá la señal…"}</p>
         <div id="zonaReaccion" style="width:min(90vw,300px);height:min(90vw,300px);margin:0 auto;border-radius:50%;background:${banco.colorEspera || "#e06060"};display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.1rem;cursor:pointer;transition:background 0.15s;">Esperá…</div>`;
       const zona = document.getElementById("zonaReaccion");
+      let resuelto = false; // un doble toque registraba dos veces y salteaba rondas
       zona.addEventListener("click", () => {
+        if (resuelto) return;
+        resuelto = true;
         if (esperandoToque) {
-          registrar(Date.now() - tiempoAparicion);
+          registrar(GameEngine.ahora() - tiempoAparicion);
         } else {
           clearTimeout(timeoutId);
           zona.style.background = "#a04040";
@@ -33,7 +36,7 @@
       const espera = 1000 + Math.random() * 2200;
       timeoutId = setTimeout(() => {
         esperandoToque = true;
-        tiempoAparicion = Date.now();
+        tiempoAparicion = GameEngine.ahora();
         zona.style.background = banco.colorListo || "#4caf6a";
         zona.textContent = banco.textoListo || "¡YA!";
       }, espera);
@@ -121,7 +124,10 @@
         <p style="text-align:center;color:var(--text-mid);margin-bottom:20px;">Ronda ${ronda + 1} de ${total} — tocá cuando sea ${nombreActual()}</p>
         <div id="zonaCambio" style="width:min(90vw,300px);height:min(90vw,300px);margin:0 auto;border-radius:50%;background:#cccccc;display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:1.1rem;cursor:pointer;">Esperá…</div>`;
       const zona = document.getElementById("zonaCambio");
+      let resuelto = false;
       zona.addEventListener("click", () => {
+        if (resuelto) return;
+        resuelto = true;
         if (esperandoToque) registrar();
         else {
           clearTimeout(timeoutId);
@@ -133,14 +139,14 @@
       const espera = 900 + Math.random() * 1800;
       timeoutId = setTimeout(() => {
         esperandoToque = true;
-        tiempoAparicion = Date.now();
+        tiempoAparicion = GameEngine.ahora();
         zona.style.background = colorObjetivoActual();
         zona.textContent = "¡YA!";
       }, espera);
     }
 
     function registrar() {
-      const ms = Date.now() - tiempoAparicion;
+      const ms = GameEngine.ahora() - tiempoAparicion;
       GameEngine.sumarPuntos(Math.max(5, Math.round(350 - ms / 3)));
       contenedor.querySelector("#zonaCambio").textContent = `${ms} ms`;
       setTimeout(siguiente, 600);

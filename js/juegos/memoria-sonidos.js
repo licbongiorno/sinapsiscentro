@@ -25,12 +25,13 @@
       </div>`;
     if (!mostrando) {
       contenedor.querySelectorAll("[data-i]").forEach(btn => btn.addEventListener("click", () => {
+        if (mostrando) return;
         const i = Number(btn.dataset.i);
         pulso(i);
         entrada.push(i);
         const pos = entrada.length - 1;
-        if (secuencia[pos] !== i) { GameEngine.restarVida(); entrada = []; secuencia = []; setTimeout(siguienteNivel, 700); return; }
-        if (entrada.length === secuencia.length) { GameEngine.sumarPuntos(secuencia.length * 4); setTimeout(siguienteNivel, 500); }
+        if (secuencia[pos] !== i) { mostrando = true; GameEngine.restarVida(); entrada = []; secuencia = []; setTimeout(siguienteNivel, 700); return; }
+        if (entrada.length === secuencia.length) { mostrando = true; GameEngine.sumarPuntos(secuencia.length * 4); setTimeout(siguienteNivel, 500); }
       }));
     }
   }

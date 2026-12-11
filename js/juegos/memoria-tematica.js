@@ -12,7 +12,10 @@
     .map((s, idx) => ({ id: idx, simbolo: s, volteada: false, encontrada: false }));
 
   let primera = null, bloqueado = false, aciertos = 0, intentos = 0;
-  const columnas = SIMBOLOS.length <= 5 ? 4 : (SIMBOLOS.length <= 7 ? 4 : 5);
+  // 10 cartas → 5×2, 12 → 4×3, 14 → 5 columnas (5+5+4): sin filas casi vacías.
+  const columnas = { 4: 4, 5: 5, 6: 4, 7: 5 }[SIMBOLOS.length] || 4;
+  // Bancos de palabras (no emoji): carta con tipografía de texto, sin desbordar.
+  const esTexto = SIMBOLOS.every(s => /^[\p{L} ]+$/u.test(s));
 
   GameEngine.iniciar({ juegoId: id, vidas: null, tiempoSegundos: null });
 
@@ -20,7 +23,7 @@
     const idEnfocada = contenedor.querySelector(".jg-carta:focus")?.dataset.id;
     contenedor.innerHTML = `<div class="jg-tablero" style="grid-template-columns: repeat(${columnas}, 1fr);">
       ${cartas.map(c => `
-        <button type="button" class="jg-carta ${c.volteada || c.encontrada ? "volteada" : ""} ${c.encontrada ? "encontrada" : ""}" data-id="${c.id}" aria-label="Carta ${c.id + 1} de ${cartas.length}${c.encontrada ? `, encontrada: ${c.simbolo}` : (c.volteada ? `: ${c.simbolo}` : ", boca abajo")}">
+        <button type="button" class="jg-carta${esTexto ? " jg-carta-texto" : ""} ${c.volteada || c.encontrada ? "volteada" : ""} ${c.encontrada ? "encontrada" : ""}" data-id="${c.id}" aria-label="Carta ${c.id + 1} de ${cartas.length}${c.encontrada ? `, encontrada: ${c.simbolo}` : (c.volteada ? `: ${c.simbolo}` : ", boca abajo")}">
           ${c.volteada || c.encontrada ? c.simbolo : "❓"}
         </button>`).join("")}
     </div>`;

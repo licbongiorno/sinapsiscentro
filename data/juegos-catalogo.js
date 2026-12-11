@@ -18,6 +18,7 @@
  *  - disponible:  true si ya está implementado y jugable
  *  - archivo:     ruta del módulo JS del juego (solo si disponible)
  *  - necesita:    "sesion" si requiere 2+ personas en el mismo dispositivo (opcional)
+ *  - nuevo:       true para mostrar la etiqueta "Nuevo" en el portal (opcional)
  *
  * Los juegos con disponible:false son parte del roadmap (las 120 ideas
  * originales) y aparecen en el portal como "Próximamente" — así el
@@ -972,6 +973,12 @@ const JUEGOS = [
     categoria: "vinculos", edadMin: 12, dificultad: "media", duracion: "3-5 min",
     tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true,
     archivo: "js/juegos/trivia-tematica.js" },
+  // ───────── NUEVOS (diciembre 2026): mecánicas que no estaban en el catálogo ─────────
+  { id: "uno-atras", nombre: "Uno atrás", descripcion: "¿La letra es igual a la anterior? Después, a la de dos pasos atrás.", beneficio: "Es una versión recreativa de la tarea “n-back”, muy usada en investigación para estudiar la memoria de trabajo: hay que sostener en mente las últimas letras y actualizarlas a cada paso. Practicarla mejora sobre todo esta misma tarea; es un buen ejercicio de concentración, no un tratamiento.", categoria: "memoria", edadMin: 10, dificultad: "media", duracion: "4-6 min", tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true, nuevo: true, archivo: "js/juegos/uno-atras.js" },
+  { id: "unir-en-orden", nombre: "Unir en orden", descripcion: "Tocá del 1 al 10 y después alterná número y letra: 1-A-2-B…", beneficio: "Buscar rápido y en orden pone en juego la atención visual y la velocidad; alternar entre números y letras suma flexibilidad, porque obliga a cambiar de serie en cada paso. Está inspirado en tareas clásicas de “unir puntos alternando”, en formato de juego.", categoria: "flexibilidad", edadMin: 8, dificultad: "media", duracion: "2-4 min", tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true, nuevo: true, archivo: "js/juegos/unir-en-orden.js" },
+  { id: "que-hora-es", nombre: "¿Qué hora es?", descripcion: "Leé el reloj de agujas: en punto, y media, y cuarto…", beneficio: "Leer la hora en un reloj analógico combina números, fracciones (media, cuarto) y orientación espacial. Va de lo más simple (en punto) a lo más difícil (cualquier minuto), para practicarlo de a poco.", categoria: "ninos", edadMin: 6, dificultad: "facil", duracion: "3-5 min", tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true, nuevo: true, archivo: "js/juegos/que-hora-es.js" },
+  { id: "el-vuelto", nombre: "El vuelto justo", descripcion: "Comprás, pagás con un billete: ¿cuánto te tienen que dar?", beneficio: "Calcular el vuelto es cálculo mental aplicado a la vida diaria: restas con centenas y miles, y la confianza para manejar dinero solo. Útil para chicos que están aprendiendo y para adultos mayores que quieren mantener la práctica.", categoria: "numeros", edadMin: 8, dificultad: "facil", duracion: "3-5 min", tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true, nuevo: true, archivo: "js/juegos/el-vuelto.js" },
+  { id: "deslizante", nombre: "Rompecabezas deslizante", descripcion: "Mové las fichas por el hueco hasta ordenar del 1 al 8.", beneficio: "Para ordenar el tablero hay que anticipar varios movimientos y a veces “desordenar para ordenar”: es un ejercicio de planificación y paciencia. Cada tablero se mezcla con movimientos válidos, así que siempre tiene solución.", categoria: "logica", edadMin: 8, dificultad: "media", duracion: "3-6 min", tipo: "individual", movil: true, puntuable: true, logros: true, disponible: true, nuevo: true, archivo: "js/juegos/deslizante.js" },
 ];
 
 // Utilidades del catálogo
@@ -990,12 +997,14 @@ const CatalogoJuegos = {
 
   /** Busca por nombre, descripción o categoría entre los juegos disponibles. */
   buscar(query) {
-    const q = query.trim().toLowerCase();
-    if (!q) return CatalogoJuegos.disponibles();
-    return CatalogoJuegos.disponibles().filter(j =>
-      j.nombre.toLowerCase().includes(q) ||
-      j.descripcion.toLowerCase().includes(q) ||
-      (CatalogoJuegos.categoriaPorId(j.categoria)?.nombre || "").toLowerCase().includes(q));
+    // Sin tildes ni mayúsculas: "logica" encuentra "Lógica", "atencion" encuentra "Atención".
+    const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const palabras = norm(query).split(/\s+/).filter(Boolean);
+    if (!palabras.length) return CatalogoJuegos.disponibles();
+    return CatalogoJuegos.disponibles().filter(j => {
+      const texto = norm([j.nombre, j.descripcion, CatalogoJuegos.categoriaPorId(j.categoria)?.nombre, j.beneficio].join(" "));
+      return palabras.every(p => texto.includes(p));
+    }).sort((a, b) => (norm(b.nombre).includes(palabras[0]) ? 1 : 0) - (norm(a.nombre).includes(palabras[0]) ? 1 : 0));
   },
 };
 

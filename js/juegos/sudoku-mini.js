@@ -97,20 +97,33 @@
   }
 
   function revisar() {
-    let completo = true, correcto = true;
-    oculto.forEach(idx => {
-      const r = Math.floor(idx / 4), c = idx % 4;
-      if (!valores[idx]) completo = false;
-      if (valores[idx] !== SOLUCION[r][c]) correcto = false;
-    });
-    if (!completo) { render(); return; }
+    // Con 8 o 9 celdas ocultas un 4×4 puede tener MÁS de una solución:
+    // antes se comparaba contra la grilla original y una solución válida
+    // distinta se marcaba como error (y costaba una vida). Ahora vale
+    // cualquier grilla completa sin repetidos.
+    const faltan = [...oculto].filter(idx => !valores[idx]).length;
+    if (faltan) { render(); avisar(`Te ${faltan === 1 ? "falta 1 casilla" : `faltan ${faltan} casillas`}.`); return; }
+    const correcto = [...Array(16).keys()].every(idx => !tieneConflicto(idx));
     if (correcto) {
       GameEngine.sumarPuntos(15 + ronda * 5);
       ronda += 1;
       setTimeout(nuevaRonda, 500);
     } else {
       GameEngine.restarVida();
+      avisar("Hay números repetidos: fijate las casillas en rojo.");
     }
+  }
+
+  function avisar(texto) {
+    let p = document.getElementById("avisoSudoku");
+    if (!p) {
+      p = document.createElement("p");
+      p.id = "avisoSudoku";
+      p.setAttribute("role", "status");
+      p.style.cssText = "text-align:center;color:var(--text-mid);font-size:0.85rem;margin-top:12px;";
+      contenedor.appendChild(p);
+    }
+    p.textContent = texto;
   }
 
   nuevaRonda();

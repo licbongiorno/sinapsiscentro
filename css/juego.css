@@ -42,6 +42,13 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus { outline: 2px soli
   display: flex; flex-direction: column; align-items: center;
 }
 #juego-area[hidden] { display: none; }
+/* .ge-hud-item usa display:flex y le ganaba al atributo hidden: en los juegos
+   sin cronómetro se veía "⏱ --" fijo en la barra. */
+.ge-hud-item[hidden] { display: none !important; }
+/* Durante la partida el botón flotante ♿ tapaba la esquina del tablero
+   (y podía recibir toques pensados para el juego). Se oculta mientras hay
+   partida y el modo accesible queda a mano en el menú de pausa. */
+body:has(.ge-hud) #btnAccesibilidad { display: none; }
 
 /* ── HUD ── */
 .ge-hud {
@@ -137,6 +144,10 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus { outline: 2px soli
      a un <button> y que un <div> nunca tuvo. */
   border: none; padding: 0; margin: 0; font-family: inherit;
 }
+.jg-tablero > * { min-width: 0; }
+/* Cartas con palabras (memoria de países, verbos, colores...): el tamaño
+   de emoji desbordaba la grilla a 390 px con "Argentina" o "Tristeza". */
+.jg-carta.jg-carta-texto { font-size: clamp(0.72rem, 3.2vw, 0.95rem); font-weight: 700; line-height: 1.15; padding: 4px; overflow-wrap: anywhere; hyphens: auto; }
 .jg-carta.volteada, .jg-carta.encontrada { background: white; color: var(--text); border: 2px solid var(--teal-pale); }
 .jg-carta.encontrada { opacity: 0.55; cursor: default; }
 .jg-carta:active { transform: scale(0.94); }
@@ -220,3 +231,16 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus { outline: 2px soli
 }
 .jg-volver { display: inline-block; margin-top: 14px; font-size: 0.88rem; font-weight: 700; color: var(--teal); text-decoration: none; padding: 8px 6px; }
 .jg-volver:hover { text-decoration: underline; }
+
+/* Atajos de teclado en el menú de pausa (sólo donde hay teclado/mouse) */
+.ge-atajos { font-size: 0.78rem; color: var(--text-soft); margin-top: 10px; }
+.ge-atajos kbd { font-family: inherit; font-weight: 700; background: var(--bg); border: 1px solid var(--teal-pale); border-radius: 6px; padding: 1px 6px; }
+@media (hover: none) { .ge-atajos { display: none; } }
+#geAccesible[aria-pressed="true"] { background: var(--teal); color: white; }
+.ge-card h2[tabindex="-1"]:focus { outline: none; }
+
+/* Enlace discreto al servicio relacionado, al final de la partida */
+.ge-puente { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--teal-pale); font-size: 0.82rem; line-height: 1.5; color: var(--text-mid); }
+.ge-puente a { color: var(--teal); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.ge-puente a:hover, .ge-puente a:focus-visible { text-decoration: underline; }
+.ge-puente small { color: var(--text-soft); font-size: 0.72rem; }

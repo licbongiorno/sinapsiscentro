@@ -24,11 +24,17 @@
   const input = document.getElementById("inputIdea");
   input.focus();
   const agregar = () => {
-    const val = input.value.trim();
-    if (!val) return;
+    const val = input.value.trim().replace(/\s+/g, " ");
+    if (val.length < 2) return;
+    // Repetir la misma idea ya no suma (antes se podía sumar puntos escribiendo lo mismo).
+    if (ideas.some(i => i.toLowerCase() === val.toLowerCase())) { input.select(); return; }
     ideas.push(val);
     GameEngine.sumarPuntos(5);
-    document.getElementById("listaIdeas").innerHTML = ideas.map(i => `<span style="background:var(--teal-pale);color:var(--teal-deep);padding:6px 12px;border-radius:50px;font-size:0.82rem;font-weight:700;">${i}</span>`).join("");
+    // textContent (no innerHTML): lo que escribe la persona nunca se interpreta como HTML.
+    const chip = document.createElement("span");
+    chip.style.cssText = "background:var(--teal-pale);color:var(--teal-deep);padding:6px 12px;border-radius:50px;font-size:0.82rem;font-weight:700;";
+    chip.textContent = val;
+    document.getElementById("listaIdeas").appendChild(chip);
     input.value = ""; input.focus();
   };
   document.getElementById("btnAgregarIdea").addEventListener("click", agregar);
