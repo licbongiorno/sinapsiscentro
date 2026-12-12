@@ -15,7 +15,7 @@
  * para que los navegadores descarten la caché vieja.
  */
 
-const CACHE_VERSION = "sinapsis-v11";
+const CACHE_VERSION = "sinapsis-v12";
 
 const APP_SHELL = [
   "/", "/index.html", "/offline.html", "/manifest.json",
