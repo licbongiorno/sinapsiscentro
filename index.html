@@ -1576,7 +1576,9 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 <!-- ═══ ANIMACIÓN DE INICIO: "Todas las disciplinas, un mismo equipo" ═══
      Cuenta de qué se trata el centro en ~5 s: un núcleo se enciende y, una a
      una, aparecen las seis áreas (psicología, psicopedagogía, fonoaudiología,
-     terapia ocupacional, kinesiología y evaluaciones) unidas por impulsos;
+     terapia ocupacional, kinesiología y evaluaciones) unidas por impulsos,
+     con los programas (estimulación temprana y cognitiva, alfabetización y
+     orientación vocacional) en una línea de texto debajo;
      las áreas se conectan entre sí (trabajo interdisciplinario), convergen al
      centro y se revela la marca con el lema. Al salir, la pantalla se recoge
      hacia el logo del menú. Una sola vez por sesión. No se muestra con
@@ -1640,6 +1642,13 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   color:rgba(233,253,255,.9);font:600 clamp(.66rem,2.7vw,.82rem)/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;
   opacity:0;animation:inNombre .5s var(--eo) forwards calc(var(--d) + .12s),inSale .3s ease forwards 2.7s}
 #intro .in-arriba .in-nombre{top:auto;bottom:calc(100% + 7px);translate:-50% -6px}
+/* programas: línea de texto debajo de la red */
+#intro .in-programas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;max-width:min(92vw,760px);margin:clamp(20px,4vh,34px) 0 0;
+  color:rgba(233,253,255,.8);font:500 clamp(.68rem,2.8vw,.8rem)/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;
+  animation:inSale .35s ease forwards 2.75s}
+#intro .in-programas span{display:inline-flex;align-items:center;gap:7px;opacity:0;translate:0 6px;animation:inSube .5s var(--eo) forwards;animation-delay:calc(1.55s + var(--k) * 90ms)}
+#intro .in-programas span:not(.in-prog-t)::before{content:"";width:4px;height:4px;border-radius:50%;background:#7ed6e4;box-shadow:0 0 6px #2aaec2}
+#intro .in-programas .in-prog-t{flex-basis:100%;justify-content:center;color:#7ed6e4;font-weight:700;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;font-size:.85em}
 /* la marca */
 #intro .in-marca-g{position:absolute;left:0;right:0;top:33%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
 #intro .in-logo{width:26%;aspect-ratio:1;opacity:0;scale:.86;clip-path:circle(0% at 50% 50%);filter:drop-shadow(0 0 18px rgba(126,214,228,.6));
@@ -1749,6 +1758,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
         <p class="in-sub">Centro interdisciplinario · Berazategui</p>
       </div>
     </div>
+    <p class="in-programas"><span class="in-prog-t" style="--k:0">Programas</span><span style="--k:1">Estimulación Temprana</span><span style="--k:2">Estimulación Cognitiva</span><span style="--k:3">Alfabetización</span><span style="--k:4">Orientación Vocacional</span></p>
   </div>
   <p class="in-saltar"><span class="in-tactil">Tocá para saltar</span><span class="in-mouse">Clic o cualquier tecla para saltar</span></p>
   <div class="in-progreso"></div>
