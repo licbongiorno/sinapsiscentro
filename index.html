@@ -1573,75 +1573,117 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   <link rel="stylesheet" href="css/movimiento.css">
 </head>
 <body>
-<!-- ═══ ANIMACIÓN DE INICIO: "Conexiones que importan" ═══
-     Neuronas que se encienden y se conectan, impulsos que viajan al centro,
-     una sinapsis que "dispara" y revela la marca; al salir, la pantalla se
-     recoge hacia el logo del menú. ~3 s, una sola vez por sesión. No se
-     muestra con "reducir movimiento", en el modo accesible, a buscadores/bots
-     ni al entrar con un enlace a una sección (#servicios, etc.). Un toque o
-     cualquier tecla la saltea. Es decorativa (aria-hidden): el contenido ya
-     está cargado debajo. Solo CSS + SVG: no descarga nada extra. -->
+<!-- ═══ ANIMACIÓN DE INICIO: "Todas las disciplinas, un mismo equipo" ═══
+     Cuenta de qué se trata el centro en ~5 s: un núcleo se enciende y, una a
+     una, aparecen las seis áreas (psicología, psicopedagogía, fonoaudiología,
+     terapia ocupacional, kinesiología y evaluaciones) unidas por impulsos;
+     las áreas se conectan entre sí (trabajo interdisciplinario), convergen al
+     centro y se revela la marca con el lema. Al salir, la pantalla se recoge
+     hacia el logo del menú. Una sola vez por sesión. No se muestra con
+     "reducir movimiento", en el modo accesible, a buscadores/bots ni al entrar
+     con un enlace a una sección (#servicios, etc.). Un toque o cualquier tecla
+     la saltea. Es decorativa (aria-hidden): el contenido ya está cargado
+     debajo. Solo CSS + SVG (animaciones CSS: siguen fluidas aunque la página
+     esté cargando); no descarga nada extra. -->
 <style id="introCss">
-#intro{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;
-  background:radial-gradient(120% 90% at 50% 42%,#0e4d5c 0%,#08202e 58%,#051620 100%);
+#intro{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);
+  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;
+  background:radial-gradient(120% 90% at 50% 45%,#0e4d5c 0%,#08202e 56%,#041219 100%);
   transition:clip-path .8s cubic-bezier(.7,0,.25,1),opacity .45s ease .4s}
 #intro::before{content:"";position:absolute;inset:-20%;pointer-events:none;
-  background:radial-gradient(40% 35% at 50% 45%,rgba(42,174,194,.28),transparent 70%);
+  background:radial-gradient(38% 32% at 50% 47%,rgba(42,174,194,.26),transparent 70%);
   animation:inRespira 3.2s ease-in-out infinite alternate}
+#intro::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 60% at 50% 50%,transparent 55%,rgba(2,10,15,.55) 100%)}
 #intro.salir{opacity:0;pointer-events:none}
-#intro.salir .in-escena,#intro.salir .in-saltar,#intro.salir .in-progreso{opacity:0;scale:.92;transition:opacity .3s,scale .45s cubic-bezier(.4,0,1,1)}
+#intro.salir .in-escena,#intro.salir .in-saltar,#intro.salir .in-progreso{opacity:0;scale:.94;transition:opacity .3s,scale .45s var(--eio)}
 #intro .in-polvo{position:absolute;inset:0;pointer-events:none}
 #intro .in-polvo i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#bff4fb;opacity:0;
   box-shadow:0 0 6px #7ed6e4;animation:inPolvo var(--t) linear var(--d) infinite}
-#intro .in-escena{position:relative;width:min(86vw,440px);text-align:center;
-  transform:perspective(900px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s cubic-bezier(.22,1,.36,1)}
-#intro svg.in-red{display:block;width:100%;height:auto;overflow:visible}
-#intro .in-l{stroke:url(#inGrad);stroke-width:1.4;stroke-linecap:round;fill:none;opacity:.6;stroke-dasharray:100;stroke-dashoffset:100;
-  animation:inTrazo .6s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--d)}
-#intro .in-den{stroke:#2aaec2;stroke-width:1;stroke-linecap:round;fill:none;opacity:.45;stroke-dasharray:100;stroke-dashoffset:100;
-  animation:inTrazo .4s ease-out forwards;animation-delay:var(--d)}
-#intro .in-chispa{stroke:#e9fdff;stroke-width:3.2;stroke-linecap:round;fill:none;stroke-dasharray:9 100;stroke-dashoffset:9;opacity:0;
-  filter:drop-shadow(0 0 5px #7ed6e4);animation:inChispa .62s cubic-bezier(.5,0,.75,0) forwards;animation-delay:var(--d)}
-#intro .in-n{fill:#7ed6e4;transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;filter:drop-shadow(0 0 6px #2aaec2);
-  animation:inNodo .45s cubic-bezier(.34,1.56,.64,1) forwards var(--d),inLate 1.6s ease-in-out infinite alternate calc(var(--d) + .5s)}
-#intro .in-halo{fill:none;stroke:#7ed6e4;stroke-width:1;transform-box:fill-box;transform-origin:center;opacity:0;
-  animation:inHalo 1.1s ease-out forwards;animation-delay:var(--d)}
-#intro .in-destello{fill:url(#inFlash);transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(.2);
-  animation:inDestello .9s cubic-bezier(.22,1,.36,1) forwards 1.3s}
-#intro .in-red-g{animation:inAtenuar .7s ease forwards 1.5s}
-#intro .in-logo{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -62%;opacity:0;scale:.7;
-  clip-path:circle(0% at 50% 50%);filter:drop-shadow(0 0 18px rgba(126,214,228,.6));
-  animation:inLogo .8s cubic-bezier(.22,1,.36,1) forwards 1.32s,inBrillo 2.4s ease-in-out infinite alternate 2.1s}
-#intro .in-marca{margin-top:-4%;color:#fff;font:700 clamp(1.05rem,4.6vw,1.45rem)/1.2 Georgia,'Playfair Display',serif;letter-spacing:.32em;text-indent:.32em;white-space:nowrap}
+#intro .in-escena{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
+  translate:var(--rx,0) var(--ry,0);transition:translate .8s var(--eo)}
+#intro .in-ceja{margin:0 0 clamp(6px,2vh,18px);color:#7ed6e4;font:700 clamp(.66rem,2.6vw,.78rem)/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;opacity:0;translate:0 8px;
+  animation:inSube .6s var(--eo) forwards .25s,inSale .4s ease forwards 2.7s}
+#intro .in-escenario{position:relative;width:min(88vw,64vh,540px);aspect-ratio:1;container-type:inline-size}
+#intro svg.in-red{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#intro .in-red-g{animation:inApaga .55s ease forwards 2.95s}
+#intro .in-orbita{fill:none;stroke:#7ed6e4;stroke-width:.22;stroke-dasharray:.5 1.4;opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:inAparece 1.2s ease forwards .15s,inGira 24s linear infinite}
+#intro .in-orbita2{fill:none;stroke:#2aaec2;stroke-width:.18;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;
+  animation:inTrazoSuave 1.6s var(--eo) forwards .2s}
+#intro .in-rayo{stroke:url(#inGrad);stroke-width:.42;stroke-linecap:round;fill:none;stroke-dasharray:100;stroke-dashoffset:100;
+  animation:inTrazo .5s var(--eo) forwards var(--d)}
+#intro .in-cuerda{stroke:#7ed6e4;stroke-width:.3;stroke-linecap:round;fill:none;opacity:.45;stroke-dasharray:100;stroke-dashoffset:100;
+  animation:inTrazo .55s var(--eio) forwards var(--d)}
+#intro .in-chispa{stroke:#e9fdff;stroke-width:1;stroke-linecap:round;fill:none;stroke-dasharray:10 100;stroke-dashoffset:10;opacity:0;
+  filter:drop-shadow(0 0 1.4px #7ed6e4);animation:inChispa .5s cubic-bezier(.65,0,.35,1) forwards var(--d)}
+#intro .in-nucleo{fill:#e9fdff;transform-box:fill-box;transform-origin:center;opacity:0;scale:.5;filter:drop-shadow(0 0 2px #2aaec2);
+  animation:inPop .5s var(--eo) forwards .1s,inLate 1.1s ease-in-out infinite alternate .6s}
+#intro .in-halo{fill:none;stroke:#7ed6e4;stroke-width:.3;transform-box:fill-box;transform-origin:center;opacity:0;
+  animation:inHalo 1.1s var(--eo) forwards var(--d)}
+#intro .in-destello{fill:url(#inFlash);transform-box:fill-box;transform-origin:center;opacity:0;scale:.2;
+  animation:inDestello .9s var(--eo) forwards 3.1s}
+/* las seis áreas */
+#intro .in-nodo{position:absolute;left:50%;top:50%;width:clamp(44px,14cqw,68px);aspect-ratio:1;
+  translate:calc(-50% + var(--x) * 1cqw) calc(-50% + var(--y) * 1cqw);
+  animation:inReune .55s var(--eio) forwards 2.95s}
+#intro .in-burbuja{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;color:#e9fdff;
+  background:radial-gradient(circle at 32% 28%,rgba(126,214,228,.28),rgba(8,32,46,.92) 70%);
+  border:1px solid rgba(126,214,228,.5);box-shadow:0 0 0 5px rgba(42,174,194,.07),0 0 22px rgba(42,174,194,.35);
+  opacity:0;scale:.6;filter:blur(6px);animation:inNodo .6s var(--eo) forwards var(--d)}
+#intro .in-burbuja::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #7ed6e4;opacity:0;
+  animation:inOnda .9s var(--eo) forwards calc(var(--d) + .05s)}
+#intro .in-burbuja svg{width:54%;height:54%;fill:currentColor}
+#intro .in-burbuja .in-suave{fill:#7ed6e4;opacity:.38}
+#intro .in-nombre{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 6px;width:max-content;max-width:30cqw;text-align:center;
+  color:rgba(233,253,255,.9);font:600 clamp(.66rem,2.7vw,.82rem)/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;
+  opacity:0;animation:inNombre .5s var(--eo) forwards calc(var(--d) + .12s),inSale .3s ease forwards 2.7s}
+#intro .in-arriba .in-nombre{top:auto;bottom:calc(100% + 7px);translate:-50% -6px}
+/* la marca */
+#intro .in-marca-g{position:absolute;left:0;right:0;top:33%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+#intro .in-logo{width:26%;aspect-ratio:1;opacity:0;scale:.86;clip-path:circle(0% at 50% 50%);filter:drop-shadow(0 0 18px rgba(126,214,228,.6));
+  animation:inLogo .8s var(--eo) forwards 3.15s,inBrillo 2.4s ease-in-out infinite alternate 3.9s}
+#intro .in-marca{margin:5% 0 0;color:#fff;font:700 clamp(1.05rem,4.6vw,1.5rem)/1.2 'Playfair Display',Georgia,serif;letter-spacing:.32em;text-indent:.32em;white-space:nowrap}
 #intro .in-marca span{display:inline-block;opacity:0;translate:0 .5em;filter:blur(4px);
-  animation:inPalabra .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(1.6s + var(--i) * 32ms)}
-#intro .in-lema{position:relative;display:inline-block;margin-top:12px;padding-bottom:8px;color:#7ed6e4;font:600 clamp(.92rem,3.8vw,1.08rem)/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em}
-#intro .in-lema span{display:inline-block;opacity:0;translate:0 10px;filter:blur(3px);animation:inPalabra .55s cubic-bezier(.22,1,.36,1) forwards}
-#intro .in-lema span:nth-child(1){animation-delay:2.05s}
-#intro .in-lema span:nth-child(2){animation-delay:2.2s}
-#intro .in-lema span:nth-child(3){animation-delay:2.35s;color:#fff;text-shadow:0 0 14px rgba(126,214,228,.7)}
+  animation:inPalabra .5s var(--eo) forwards;animation-delay:calc(3.4s + var(--i) * 30ms)}
+#intro .in-lema{position:relative;display:inline-block;margin:12px 0 0;padding-bottom:8px;color:#7ed6e4;font:600 clamp(.92rem,3.8vw,1.1rem)/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em}
+#intro .in-lema span{display:inline-block;opacity:0;translate:0 10px;filter:blur(3px);animation:inPalabra .55s var(--eo) forwards}
+#intro .in-lema span:nth-child(1){animation-delay:3.85s}
+#intro .in-lema span:nth-child(2){animation-delay:3.97s}
+#intro .in-lema span:nth-child(3){animation-delay:4.09s;color:#fff;text-shadow:0 0 14px rgba(126,214,228,.7)}
 #intro .in-lema::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;
   background:linear-gradient(90deg,transparent,#7ed6e4 30%,#fff 50%,#7ed6e4 70%,transparent);scale:0 1;opacity:.9;
-  animation:inLinea .7s cubic-bezier(.22,1,.36,1) forwards 2.45s}
-#intro .in-saltar{position:absolute;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));left:0;right:0;text-align:center;color:rgba(255,255,255,.5);
-  font:600 .75rem system-ui,sans-serif;letter-spacing:.08em;opacity:0;translate:0 8px;animation:inSube .5s ease forwards .6s}
-#intro .in-progreso{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:64px;height:2px;translate:-50% 0;border-radius:2px;
+  animation:inLinea .7s var(--eo) forwards 4.2s}
+#intro .in-sub{margin:10px 0 0;color:rgba(233,253,255,.62);font:500 clamp(.7rem,2.9vw,.82rem)/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;opacity:0;translate:0 6px;animation:inSube .6s var(--eo) forwards 4.35s}
+#intro .in-saltar{position:absolute;z-index:1;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));left:0;right:0;text-align:center;color:rgba(255,255,255,.5);
+  font:600 .75rem system-ui,sans-serif;letter-spacing:.08em;opacity:0;translate:0 8px;animation:inSube .5s ease forwards .8s}
+#intro .in-progreso{position:absolute;z-index:1;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:64px;height:2px;translate:-50% 0;border-radius:2px;
   background:rgba(255,255,255,.14);overflow:hidden}
-#intro .in-progreso::after{content:"";position:absolute;inset:0;background:#7ed6e4;transform-origin:left;scale:0 1;animation:inProg var(--dur,3.1s) linear forwards}
+#intro .in-progreso::after{content:"";position:absolute;inset:0;background:#7ed6e4;transform-origin:left;scale:0 1;animation:inProg var(--dur,5.3s) linear forwards}
 #intro .in-mouse{display:none}
 @media (hover:hover) and (pointer:fine){#intro .in-mouse{display:inline}#intro .in-tactil{display:none}}
 @keyframes inRespira{from{opacity:.55;scale:.95}to{opacity:1;scale:1.08}}
 @keyframes inPolvo{0%{opacity:0;transform:translate(0,0)}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes inAparece{to{opacity:.55}}
+@keyframes inGira{to{rotate:360deg}}
 @keyframes inTrazo{to{stroke-dashoffset:0}}
-@keyframes inChispa{0%{opacity:0;stroke-dashoffset:9}12%{opacity:1}88%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
-@keyframes inNodo{to{transform:scale(1);opacity:1}}
-@keyframes inLate{from{fill:#7ed6e4}to{fill:#e9fdff}}
-@keyframes inHalo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.4)}}
-@keyframes inDestello{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
-@keyframes inAtenuar{to{opacity:.32}}
+@keyframes inTrazoSuave{0%{opacity:0}30%{opacity:.35}100%{opacity:.35;stroke-dashoffset:0}}
+@keyframes inChispa{0%{opacity:0;stroke-dashoffset:10}15%{opacity:1}85%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes inPop{to{opacity:1;scale:1}}
+@keyframes inLate{from{fill:#bff4fb}to{fill:#fff}}
+@keyframes inHalo{0%{opacity:.85;scale:1}100%{opacity:0;scale:4.2}}
+@keyframes inDestello{0%{opacity:0;scale:.2}25%{opacity:1}100%{opacity:0;scale:1.5}}
+@keyframes inApaga{to{opacity:.14}}
+@keyframes inNodo{to{opacity:1;scale:1;filter:blur(0)}}
+@keyframes inOnda{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.9}}
+@keyframes inNombre{to{opacity:1;translate:-50% 0}}
+@keyframes inReune{to{translate:-50% -50%;scale:.35;opacity:0}}
 @keyframes inLogo{to{opacity:1;scale:1;clip-path:circle(75% at 50% 50%)}}
 @keyframes inBrillo{from{filter:drop-shadow(0 0 14px rgba(126,214,228,.45))}to{filter:drop-shadow(0 0 26px rgba(126,214,228,.85))}}
 @keyframes inSube{to{opacity:1;translate:0 0}}
+@keyframes inSale{to{opacity:0}}
 @keyframes inPalabra{to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes inLinea{to{scale:1 1}}
 @keyframes inProg{to{scale:1 1}}
@@ -1649,55 +1691,64 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 <div id="intro" aria-hidden="true" hidden>
   <div class="in-polvo"></div>
   <div class="in-escena">
-    <svg class="in-red" viewBox="0 0 400 300">
-      <defs>
-        <linearGradient id="inGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aaec2"/><stop offset="1" stop-color="#7ed6e4"/></linearGradient>
-        <radialGradient id="inFlash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bff4fb" stop-opacity=".8"/><stop offset="1" stop-color="#2aaec2" stop-opacity="0"/></radialGradient>
-      </defs>
-      <g class="in-red-g">
-        <!-- conexiones hacia el centro (200,150) y entre neuronas -->
-        <path pathLength="100" class="in-l" style="--d:.15s" d="M62 78 Q120 90 200 150"/>
-        <path pathLength="100" class="in-l" style="--d:.22s" d="M338 70 Q290 120 200 150"/>
-        <path pathLength="100" class="in-l" style="--d:.29s" d="M70 236 Q130 190 200 150"/>
-        <path pathLength="100" class="in-l" style="--d:.36s" d="M330 232 Q260 200 200 150"/>
-        <path pathLength="100" class="in-l" style="--d:.43s" d="M200 22 Q186 90 200 150"/>
-        <path pathLength="100" class="in-l" style="--d:.5s" d="M62 78 Q140 30 200 22"/>
-        <path pathLength="100" class="in-l" style="--d:.56s" d="M338 70 Q270 20 200 22"/>
-        <path pathLength="100" class="in-l" style="--d:.6s" d="M70 236 Q200 290 330 232"/>
-        <path pathLength="100" class="in-l" style="--d:.66s" d="M18 160 Q40 110 62 78"/>
-        <path pathLength="100" class="in-l" style="--d:.7s" d="M382 158 Q360 110 338 70"/>
-        <path pathLength="100" class="in-l" style="--d:.74s" d="M18 160 Q40 210 70 236"/>
-        <path pathLength="100" class="in-l" style="--d:.78s" d="M382 158 Q360 210 330 232"/>
-        <!-- dendritas: ramitas cortas en cada neurona -->
-        <path pathLength="100" class="in-den" style="--d:.2s" d="M62 78 l-16 -14 M62 78 l-20 4 M62 78 l-4 -20"/>
-        <path pathLength="100" class="in-den" style="--d:.26s" d="M338 70 l16 -12 M338 70 l18 6 M338 70 l2 -18"/>
-        <path pathLength="100" class="in-den" style="--d:.32s" d="M70 236 l-16 12 M70 236 l-18 -2 M70 236 l-2 18"/>
-        <path pathLength="100" class="in-den" style="--d:.38s" d="M330 232 l16 12 M330 232 l18 -4 M330 232 l0 18"/>
-        <path pathLength="100" class="in-den" style="--d:.44s" d="M200 22 l-12 -12 M200 22 l12 -12"/>
-        <!-- impulsos: viajan de las neuronas al centro y llegan juntos (~1,3 s) -->
-        <path pathLength="100" class="in-chispa" style="--d:.62s" d="M62 78 Q120 90 200 150"/>
-        <path pathLength="100" class="in-chispa" style="--d:.66s" d="M338 70 Q290 120 200 150"/>
-        <path pathLength="100" class="in-chispa" style="--d:.7s" d="M70 236 Q130 190 200 150"/>
-        <path pathLength="100" class="in-chispa" style="--d:.68s" d="M330 232 Q260 200 200 150"/>
-        <path pathLength="100" class="in-chispa" style="--d:.72s" d="M200 22 Q186 90 200 150"/>
-        <!-- neuronas -->
-        <circle class="in-n" style="--d:0s" cx="62" cy="78" r="6"/>
-        <circle class="in-n" style="--d:.06s" cx="338" cy="70" r="5"/>
-        <circle class="in-n" style="--d:.12s" cx="70" cy="236" r="5"/>
-        <circle class="in-n" style="--d:.18s" cx="330" cy="232" r="6"/>
-        <circle class="in-n" style="--d:.24s" cx="200" cy="22" r="4.5"/>
-        <circle class="in-n" style="--d:.3s" cx="18" cy="160" r="3.5"/>
-        <circle class="in-n" style="--d:.34s" cx="382" cy="158" r="3.5"/>
-        <!-- la sinapsis "dispara" en el centro -->
-        <circle class="in-halo" style="--d:1.3s" cx="200" cy="150" r="22"/>
-        <circle class="in-halo" style="--d:1.5s" cx="200" cy="150" r="22"/>
-        <circle class="in-halo" style="--d:1.7s" cx="200" cy="150" r="22"/>
-      </g>
-      <circle class="in-destello" cx="200" cy="150" r="70"/>
-    </svg>
-    <img class="in-logo" src="logo-sinapsis-claro.svg" alt="" width="120" height="120" decoding="async">
-    <p class="in-marca"><span style="--i:0">C</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">R</span><span style="--i:5">O</span> <span style="--i:7">S</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">P</span><span style="--i:12">S</span><span style="--i:13">I</span><span style="--i:14">S</span></p>
-    <p class="in-lema"><span>Conexiones</span> <span>que</span> <span>importan</span></p>
+    <p class="in-ceja">Todas las disciplinas, un mismo equipo</p>
+    <div class="in-escenario">
+      <svg class="in-red" viewBox="-50 -50 100 100">
+        <defs>
+          <linearGradient id="inGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ed6e4"/><stop offset="1" stop-color="#2aaec2"/></linearGradient>
+          <radialGradient id="inFlash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bff4fb" stop-opacity=".8"/><stop offset="1" stop-color="#2aaec2" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="in-red-g">
+          <circle class="in-orbita" r="36"/>
+          <circle class="in-orbita2" r="42" pathLength="100"/>
+          <!-- del núcleo a cada área -->
+          <path pathLength="100" class="in-rayo" style="--d:0.35s" d="M0 -4.2L0 -27.4"/>
+          <path pathLength="100" class="in-rayo" style="--d:0.51s" d="M3.64 -2.1L23.73 -13.7"/>
+          <path pathLength="100" class="in-rayo" style="--d:0.67s" d="M3.64 2.1L23.73 13.7"/>
+          <path pathLength="100" class="in-rayo" style="--d:0.83s" d="M0 4.2L0 27.4"/>
+          <path pathLength="100" class="in-rayo" style="--d:0.99s" d="M-3.64 2.1L-23.73 13.7"/>
+          <path pathLength="100" class="in-rayo" style="--d:1.15s" d="M-3.64 -2.1L-23.73 -13.7"/>
+          <!-- las áreas se conectan entre sí -->
+          <path pathLength="100" class="in-cuerda" style="--d:1.45s" d="M7.45 -31.7L23.73 -22.3"/>
+          <path pathLength="100" class="in-cuerda" style="--d:1.52s" d="M31.18 -9.4L31.18 9.4"/>
+          <path pathLength="100" class="in-cuerda" style="--d:1.59s" d="M23.73 22.3L7.45 31.7"/>
+          <path pathLength="100" class="in-cuerda" style="--d:1.66s" d="M-7.45 31.7L-23.73 22.3"/>
+          <path pathLength="100" class="in-cuerda" style="--d:1.73s" d="M-31.18 9.4L-31.18 -9.4"/>
+          <path pathLength="100" class="in-cuerda" style="--d:1.80s" d="M-23.73 -22.3L-7.45 -31.7"/>
+          <!-- impulsos: salen del núcleo y, al final, vuelven todos juntos -->
+          <path pathLength="100" class="in-chispa" style="--d:0.42s" d="M0 -4.2L0 -27.4"/>
+          <path pathLength="100" class="in-chispa" style="--d:0.58s" d="M3.64 -2.1L23.73 -13.7"/>
+          <path pathLength="100" class="in-chispa" style="--d:0.74s" d="M3.64 2.1L23.73 13.7"/>
+          <path pathLength="100" class="in-chispa" style="--d:0.90s" d="M0 4.2L0 27.4"/>
+          <path pathLength="100" class="in-chispa" style="--d:1.06s" d="M-3.64 2.1L-23.73 13.7"/>
+          <path pathLength="100" class="in-chispa" style="--d:1.22s" d="M-3.64 -2.1L-23.73 -13.7"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.500s" d="M0 -27.4L0 -4.2"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.535s" d="M23.73 -13.7L3.64 -2.1"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.570s" d="M23.73 13.7L3.64 2.1"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.605s" d="M0 27.4L0 4.2"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.640s" d="M-23.73 13.7L-3.64 2.1"/>
+          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.675s" d="M-23.73 -13.7L-3.64 -2.1"/>
+        </g>
+        <circle class="in-halo" style="--d:.15s" r="4.2"/>
+        <circle class="in-halo" style="--d:3.02s" r="4.2"/>
+        <circle class="in-halo" style="--d:3.2s" r="4.2"/>
+        <circle class="in-halo" style="--d:3.38s" r="4.2"/>
+        <circle class="in-nucleo" r="2.2"/>
+        <circle class="in-destello" r="24"/>
+      </svg>
+      <div class="in-nodo in-arriba" style="--x:0;--y:-36;--d:0.62s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,152v64a8,8,0,0,1-8,8H160a72,72,0,0,1-67.9-48H96a72,72,0,0,0,72-72h0a71.83,71.83,0,0,0-4.07-23.88h0A72,72,0,0,1,232,152Z"/><path d="M169.57,72.59A80,80,0,0,0,16,104v64a16,16,0,0,0,16,16H86.67A80.15,80.15,0,0,0,160,232h64a16,16,0,0,0,16-16V152A80,80,0,0,0,169.57,72.59ZM32,104a64,64,0,1,1,64,64H32ZM224,216H160a64.14,64.14,0,0,1-55.68-32.43A79.93,79.93,0,0,0,174.7,89.71,64,64,0,0,1,224,152Z"/></svg></span><span class="in-nombre">Psicología</span></div>
+      <div class="in-nodo" style="--x:31.18;--y:-18;--d:0.78s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z"/><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></svg></span><span class="in-nombre">Psicopedagogía</span></div>
+      <div class="in-nodo" style="--x:31.18;--y:18;--d:0.94s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M208,104c0,40-14.44,72-48,112-8.07,9.77-18.34,16-32,16a44,44,0,0,1-44-44c0-41.49-36-28-36-84a80,80,0,0,1,160,0Z"/><path d="M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z"/></svg></span><span class="in-nombre">Fonoaudiología</span></div>
+      <div class="in-nodo" style="--x:0;--y:36;--d:1.10s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M16,152H48v56H16a8,8,0,0,1-8-8V160A8,8,0,0,1,16,152ZM192.54,40A39.12,39.12,0,0,0,156,64a39.12,39.12,0,0,0-36.54-24C97.67,40,80,58.31,80,80c0,14.56,7,27.71,16.73,40H140a20,20,0,0,1,0,40h4l37.78-8.68C203.82,135.07,232,109.23,232,80,232,58.31,214.33,40,192.54,40Z"/><path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM119.46,48A31.15,31.15,0,0,1,148.6,67a8,8,0,0,0,14.8,0,31.15,31.15,0,0,1,29.14-19C209.59,48,224,62.65,224,80c0,19.51-15.79,41.58-45.66,63.9l-11.09,2.55A28,28,0,0,0,140,112H100.68C92.05,100.36,88,90.12,88,80,88,62.65,102.41,48,119.46,48ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"/></svg></span><span class="in-nombre">Terapia<br>Ocupacional</span></div>
+      <div class="in-nodo" style="--x:-31.18;--y:18;--d:1.26s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,102c0,66-104,122-104,122S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32A54,54,0,0,1,232,102Z"/><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg></span><span class="in-nombre">Kinesiología</span></div>
+      <div class="in-nodo" style="--x:-31.18;--y:-18;--d:1.42s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span><span class="in-nombre">Evaluaciones</span></div>
+      <div class="in-marca-g">
+        <img class="in-logo" src="logo-sinapsis-claro.svg" alt="" width="120" height="120" decoding="async">
+        <p class="in-marca"><span style="--i:0">C</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">R</span><span style="--i:5">O</span> <span style="--i:7">S</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">P</span><span style="--i:12">S</span><span style="--i:13">I</span><span style="--i:14">S</span></p>
+        <p class="in-lema"><span>Conexiones</span> <span>que</span> <span>importan</span></p>
+        <p class="in-sub">Centro interdisciplinario · Berazategui</p>
+      </div>
+    </div>
   </div>
   <p class="in-saltar"><span class="in-tactil">Tocá para saltar</span><span class="in-mouse">Clic o cualquier tecla para saltar</span></p>
   <div class="in-progreso"></div>
@@ -1713,10 +1764,10 @@ footer { background: #050f17; padding: 72px 6% 34px; }
         location.hash || sessionStorage.getItem("sinapsis_intro") === "1") { el.remove(); return; }
     sessionStorage.setItem("sinapsis_intro", "1");
   } catch (e) { el.remove(); return; }
-  var DURA = 3100;
+  var DURA = 5300;
   el.style.setProperty("--dur", DURA + "ms");
   // polvo de luz: partículas que flotan de fondo (posiciones al azar)
-  var polvo = el.querySelector(".in-polvo"), n = innerWidth < 600 ? 14 : 24;
+  var polvo = el.querySelector(".in-polvo"), n = innerWidth < 600 ? 14 : 26;
   for (var i = 0; i < n; i++) {
     var p = document.createElement("i"), r = Math.random;
     p.style.cssText = "left:" + (r() * 100) + "%;top:" + (r() * 100) + "%;--s:" + (1 + r() * 2.5).toFixed(1) + "px;--o:" + (.25 + r() * .5).toFixed(2) +
@@ -1726,11 +1777,11 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   el.hidden = false;
   var html = document.documentElement, prev = html.style.overflow;
   html.style.overflow = "hidden"; // que no se scrollee la página de fondo durante la animación
-  // en computadora, la red se inclina apenas siguiendo el mouse
+  // en computadora, la red se desplaza apenas siguiendo el mouse (paralaje 2D: un giro 3D pixelaba las líneas del SVG)
   var escena = el.querySelector(".in-escena");
   function mover(e) {
-    escena.style.setProperty("--rx", ((e.clientX / innerWidth - .5) * 10).toFixed(2) + "deg");
-    escena.style.setProperty("--ry", ((.5 - e.clientY / innerHeight) * 8).toFixed(2) + "deg");
+    escena.style.setProperty("--rx", ((e.clientX / innerWidth - .5) * -16).toFixed(1) + "px");
+    escena.style.setProperty("--ry", ((e.clientY / innerHeight - .5) * -12).toFixed(1) + "px");
   }
   if (mm && mm("(hover:hover) and (pointer:fine)").matches) el.addEventListener("mousemove", mover);
   var listo = false;
