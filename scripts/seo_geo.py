@@ -29,8 +29,8 @@ ORG = {"@id": SITIO + "#organization"}
 # Berazategui, redondeado a 2 decimales (~1 km): ubica la ciudad, no el local.
 GEO = """  <meta name="geo.region" content="AR-B">
   <meta name="geo.placename" content="Berazategui, Buenos Aires">
-  <meta name="geo.position" content="-34.76;-58.21">
-  <meta name="ICBM" content="-34.76, -58.21">
+  <meta name="geo.position" content="-34.7792;-58.2090">
+  <meta name="ICBM" content="-34.7792, -58.2090">
   <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms.txt" title="Resumen del sitio para modelos de lenguaje (llms.txt)">
   <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms-full.txt" title="Contenido completo del sitio en texto plano (llms-full.txt)">
 """
