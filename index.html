@@ -80,7 +80,8 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
     "@type": "MedicalClinic",
     "@id": "https://sinapsiscentro.com.ar/#organization",
     "name": "Centro Sinapsis",
-    "alternateName": "Sinapsis – Centro de Salud Integral",
+    "alternateName": ["Centro Sinapsis Berazategui", "Sinapsis – Centro de Salud Integral"],
+    "disambiguatingDescription": "Centro de salud interdisciplinario ubicado en Berazategui, provincia de Buenos Aires, Argentina. No es el Instituto Sinapsis de Rosario ni Sinapsis Consultora.",
     "slogan": "Conexiones que importan",
     "logo": { "@type": "ImageObject", "url": "https://sinapsiscentro.com.ar/logo-sinapsis-512.png", "width": 512, "height": 512 },
     "foundingDate": "2026-02",
@@ -119,7 +120,8 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
       "@type": "PostalAddress",
       "streetAddress": "Calle 27 Nº3907 esq. 139",
       "addressLocality": "Berazategui",
-      "addressRegion": "Buenos Aires",
+      "postalCode": "B1884",
+      "addressRegion": "Provincia de Buenos Aires",
       "addressCountry": "AR"
     },
     "geo": {
@@ -517,6 +519,8 @@ nav.solid {
   color: var(--teal-soft); margin-bottom: 36px;
   animation: fadeUp 1s var(--easing) both;
 }
+h1.hero-tag { font-family: inherit; font-weight: 400; line-height: inherit; margin-top: 0; }
+p.hero-title { margin: 0; }
 .hero-tag .pulse {
   width: 8px; height: 8px; border-radius: 50%; background: #3de88c;
   animation: blink 1.8s 4; flex-shrink:0;
@@ -1798,15 +1802,15 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   <div class="hero-gradient"></div>
   <div class="hero-inner">
     <div class="hero-copy">
-    <div class="hero-tag">
+    <h1 class="hero-tag">
       <span class="pulse"></span>
-      Un equipo, un mismo lugar · Berazategui y Zona Sur de Buenos Aires
-    </div>
-    <h1 class="hero-title">
+      Centro Sinapsis · Centro interdisciplinario en Berazategui
+    </h1>
+    <p class="hero-title">
       <span class="break">¿Te preocupa el</span>
       <span class="break outline">desarrollo o el <em>bienestar</em></span>
       <span class="break">de alguien que querés?</span>
-    </h1>
+    </p>
     <p class="hero-facts"><strong>Centro Sinapsis</strong> acompaña en Berazategui a familias de toda la Zona Sur de Buenos Aires (Quilmes, Florencio Varela, Avellaneda y alrededores): psicología, psicopedagogía, fonoaudiología, terapia ocupacional y evaluaciones del desarrollo para bebés, niños, adolescentes y adultos. Con y sin CUD, obras sociales y prepagas — primera entrevista por WhatsApp, sin derivación previa.</p>
     <p class="hero-sub">
       Atención principalmente presencial en nuestro espacio en Berazategui: <strong>te escuchamos, evaluamos y acompañamos</strong> desde la primera consulta, sin listas de espera eternas ni trámites complicados.

@@ -81,6 +81,7 @@
     var motivo = select("motivo", [["", "Elegí una opción"]].concat(MOTIVOS), motivoInicial);
     var cud = select("cud", [["", "Prefiero no decir / no sé"], ["sí", "Sí, tiene CUD"], ["en trámite", "Está en trámite"], ["no", "No tiene CUD"]], "");
     var obra = el("input", { name: "obra", type: "text", autocomplete: "off", placeholder: "Ej: OSDE, OSECAC, particular", maxlength: "60" });
+    var barrio = el("input", { name: "barrio", type: "text", autocomplete: "address-level2", placeholder: "Ej: Ranelagh, Bosques, Bernal", maxlength: "40" });
     var nombre = el("input", { name: "nombre", type: "text", autocomplete: "given-name", placeholder: "Opcional", maxlength: "40" });
 
     grid.appendChild(campo("¿Para quién es la consulta?", para));
@@ -88,6 +89,7 @@
     grid.appendChild(campo("Motivo principal", motivo));
     grid.appendChild(campo("¿Tiene CUD?", cud));
     grid.appendChild(campo("Obra social o prepaga", obra));
+    grid.appendChild(campo("Barrio o localidad", barrio));
     grid.appendChild(campo("Tu nombre", nombre));
     form.appendChild(grid);
 
@@ -107,6 +109,7 @@
       if (motivoTxt) partes.push("Motivo: " + motivoTxt + ".");
       if (cud.value) partes.push("CUD: " + cud.value + ".");
       if (obra.value.trim()) partes.push("Obra social / prepaga: " + obra.value.trim() + ".");
+      if (barrio.value.trim()) partes.push("Barrio / localidad: " + barrio.value.trim() + ".");
       evento("formulario-consulta");
       var url = waUrl(partes.join("\n"));
       var w = window.open(url, "_blank", "noopener");

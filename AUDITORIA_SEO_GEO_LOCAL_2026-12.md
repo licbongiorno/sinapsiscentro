@@ -1,6 +1,8 @@
 # Auditoría SEO, GEO y local de Centro Sinapsis: por qué llegan más consultas de Florencio Varela que de Berazategui
 
-**Fecha:** 18/12/2026 · **Sitio:** https://sinapsiscentro.com.ar · **Sede:** Calle 27 Nº3907 esq. 139, Berazategui
+**Fecha:** 18/12/2026 · **Sitio:** https://sinapsiscentro.com.ar · **Sede:** Calle 27 Nº3907 esq. 139, Berazategui, provincia de Buenos Aires, Argentina
+
+> **Sobre "Villa España":** es un **barrio del partido de Berazategui** (Buenos Aires, Argentina), no el país. Así figura la dirección de la sede en OpenStreetMap, con el código postal B1884. Todo este informe se refiere a Berazategui y a la Zona Sur del Gran Buenos Aires.
 
 Este informe complementa los anteriores (`ESTRATEGIA_VISIBILIDAD_ZONA_SUR.md`, `AUDITORIA_INTEGRAL_2026-11.md`, `SEGUIMIENTO_GEO.md`) y no repite lo que ya está resuelto ahí.
 
@@ -39,7 +41,7 @@ Cada afirmación lleva una de estas marcas:
 3. **La explicación más probable es una combinación de oferta, distancia y medición, no de SEO:**
    - [I] **Florencio Varela tiene muy poca oferta privada interdisciplinaria visible.** En Doctoralia, las 8 primeras fichas de "terapia ocupacional" y de "psicología" para Florencio Varela son todas de **otras** localidades; dos de ellas están en Berazategui (Promed y Mdl Consultorio). Quien busca desde Varela recibe opciones de afuera, y Sinapsis está entre las más cercanas.
    - [I] **En Berazategui, en cambio, Sinapsis compite con más oferta local:** Promed, Mdl Consultorio, Cardia, CETIB, GME y muchos profesionales independientes.
-   - [H] **La sede está en Villa España (CP 1884), en el oeste del partido,** a 3,3 km del límite con Florencio Varela. Bosques (Varela) queda a 4,9 km y Zeballos a 5,4 km. Hudson está a unos 6 km, Gutiérrez a 6,5 km y El Pato a 13 km.
+   - [H] **La sede está en el barrio Villa España de Berazategui (CP 1884), en el oeste del partido,** a 3,3 km del límite con Florencio Varela. Bosques (Varela) queda a 4,9 km y Zeballos a 5,4 km. Hudson está a unos 6 km, Gutiérrez a 6,5 km y El Pato a 13 km.
    - [X] **Florencio Varela es más grande** (496.433 habitantes en el censo 2022) y tiene más demanda de terapias infantiles.
    - [X] **Hay que revisar cómo se registra la localidad del paciente** antes de sacar conclusiones (§2, H1).
 4. **El sitio se presenta como regional y no como un centro de barrio de Berazategui.** [H] "Zona Sur" aparece 170 veces. El H1 de la home no nombra ni el centro ni la localidad. Las dos páginas institucionales más fuertes tienen "Zona Sur" en el H1, no "Berazategui". Eso no explica a Varela, pero **sí debilita la asociación con Berazategui**.
@@ -52,7 +54,7 @@ Cada afirmación lleva una de estas marcas:
 
 ### 2.1 Geografía medida
 
-[H] Coordenadas del esquema del sitio: −34,77923, −58,20902. Según OpenStreetMap, corresponden a **Calle 27, Villa España, Partido de Berazategui, CP B1884**. Las distancias son en línea recta:
+[H] Coordenadas del esquema del sitio: −34,77923, −58,20902. Según OpenStreetMap, corresponden a **Calle 27, barrio Villa España, Partido de Berazategui, provincia de Buenos Aires, CP B1884**. Las distancias son en línea recta:
 
 | Lugar | Partido | Distancia |
 |---|---|---|
@@ -235,7 +237,7 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 | **H1 de la home** | [H] "¿Te preocupa el desarrollo o el bienestar de alguien que querés?" | **Medio-alto para lo local.** La página con más autoridad no dice, en su encabezado principal, qué es ni dónde está |
 | H1 de los servicios | [H] Psicología y Fonoaudiología dicen "en Berazategui". Terapia Ocupacional y Psicopedagogía, no | Medio. Son dos de las especialidades que pediste medir |
 | "Zona Sur" vs. "Berazategui" | [H] 170 vs. 271 menciones. Los H1 de centro terapéutico y discapacidad dicen "Zona Sur" | Medio. Posiciona al centro como regional |
-| Datos estructurados | [H] `MedicalClinic` con dirección, coordenadas, horarios, `hasMap`, `sameAs`. **Faltan** el `postalCode` y la localidad "Villa España". El `areaServed` lista 8 ciudades con el mismo peso | Bajo-medio |
+| Datos estructurados | [H] `MedicalClinic` con dirección, coordenadas, horarios, `hasMap`, `sameAs`. Faltaba el `postalCode` (**agregado**: B1884). El `areaServed` lista 8 ciudades con el mismo peso | Bajo-medio |
 | NAP | [H] Consistente: "Calle 27 Nº3907 esq. 139" en el 95 % de los casos; teléfono único | Correcto |
 | Coordenadas contradictorias | [H] `geo.position`/`ICBM` a 2,1 km de la sede en 63 páginas | **Corregido** en este cambio, también en los generadores `scripts/seo_geo.py` y `scripts/plantilla_paginas.py` |
 | Rendimiento (Lighthouse, móvil, laboratorio) | [H] Home: rendimiento 84, SEO 100, accesibilidad 97, LCP 1,6 s, **TBT 630 ms**, CLS 0, 495 KiB. Psicología: rendimiento 86, **LCP 3,1 s**, TBT 320 ms | Bajo para el ranking. El TBT alto de la home anticipa un INP mediocre en celulares de gama baja. El HTML de la home pesa 215 KB |
@@ -251,7 +253,7 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 
 | Aspecto | Estado |
 |---|---|
-| Ubicación interpretada | [H] Villa España, partido de Berazategui, CP 1884. Dentro del partido, a 3,3 km del límite con Varela |
+| Ubicación interpretada | [H] Barrio Villa España, partido de Berazategui (Buenos Aires), CP 1884. Dentro del partido, a 3,3 km del límite con Varela |
 | Ficha de Google | [I] Existe (cid 5930275738289020809). [N] Categorías, reseñas, pin, fotos, preguntas y respuestas |
 | Bing Places | [N] Verificar si existe |
 | Directorios | [H] No figura en Doctoralia, que es el directorio que domina las búsquedas por especialidad y localidad |
@@ -314,6 +316,20 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 
 ## 10. Plan de acción priorizado
 
+### Ya implementado en el sitio (PR #42)
+
+| Acción del plan | Qué se hizo |
+|---|---|
+| 1.1 y 1.2 (medición, en la web) | El formulario de consulta y el asistente de turno ahora tienen un campo opcional **"Barrio o localidad"**, que se agrega al mensaje de WhatsApp ("Barrio / localidad: …"). Así la secretaría ve de dónde escribe cada familia que llega por la web. La pregunta "¿cómo nos conociste?" sigue pendiente en la admisión |
+| 1.6 | Coordenadas `geo.position`/`ICBM` alineadas con la sede en las 63 páginas y en los generadores |
+| 2.1 | Nuevo H1 de la home: "Centro Sinapsis · Centro interdisciplinario en Berazategui". La pregunta "¿Te preocupa el desarrollo…?" queda igual a la vista, como título visual |
+| 2.2 | H1 con "en Berazategui" en Terapia ocupacional y Psicopedagogía |
+| 2.3 | H1 de centro terapéutico y discapacidad: "en Berazategui (Zona Sur)". Código postal B1884 y "Provincia de Buenos Aires" en el esquema |
+| 4.1 (en la web) | Esquema y `llms.txt` con el nombre "Centro Sinapsis Berazategui", ubicación "Berazategui, provincia de Buenos Aires, Argentina" y aclaración de que no es el Instituto Sinapsis de Rosario ni Sinapsis Consultora |
+
+Lo demás requiere cuentas, datos o decisiones del centro: ficha de Google, Doctoralia, Bing Places, Search Console, redirección www en Vercel, reseñas y menciones externas.
+
+
 Plazos contados desde la fecha de inicio. "Dificultad" incluye quién tiene que hacerlo.
 
 ### Prioridad 1: correcciones críticas (semanas 1 y 2)
@@ -322,7 +338,7 @@ Plazos contados desde la fecha de inicio. "Dificultad" incluye quién tiene que 
 |---|---|---|---|---|---|---|
 | 1.1 | **Registrar barrio, partido y canal de llegada de cada consulta** | Planilla de admisión con "barrio", "partido" y "¿cómo nos conociste?" (opciones cerradas, ver H1). Revisar las fichas de los últimos 6 meses por domicilio | Saber si el fenómeno Varela es real y de dónde viene | Alto | Baja (secretaría) | 1 semana, y 60 días de datos |
 | 1.2 | **Marcar el origen de los WhatsApp** | Texto distinto por fuente: web ("Hola, vi la web…"), ficha de Google (agregar `?text=Hola, los encontré en Google Maps`), Instagram. Así se sabe de dónde viene cada chat sin herramientas | Atribución por canal | Alto | Baja | 2 días |
-| 1.3 | **Auditar la ficha de Google** | Pin exacto sobre la puerta; dirección con "Berazategui" y CP 1884; categoría principal "Centro de salud mental" o "Psicólogo" (la que mejor describa el servicio principal) y secundarias que existan en el listado de Google para cada servicio (por ejemplo Psicopedagogo, Logopeda para fonoaudiología, Terapeuta ocupacional, Fisioterapeuta: los nombres exactos los da el buscador de categorías de la ficha); área de servicio solo si se atiende a domicilio | Descartar H7; mejorar la relevancia | Alto | Baja | 1 día |
+| 1.3 | **Auditar la ficha de Google** | Pin exacto sobre la puerta; dirección con "Berazategui" y CP 1884; categoría principal "Centro de salud mental" o "Psicólogo" (la que mejor describa el servicio principal) y secundarias que existan en el listado de Google para cada servicio (por ejemplo Psicopedagogo, Fonoaudiólogo, Terapeuta ocupacional, Kinesiólogo: los nombres exactos los da el buscador de categorías de la ficha, que en Argentina a veces usa otras palabras); área de servicio solo si se atiende a domicilio | Descartar H7; mejorar la relevancia | Alto | Baja | 1 día |
 | 1.4 | **Verificar la indexación** | Search Console y Bing WMT: enviar el sitemap, inspeccionar la home y 5 servicios, pedir indexación. Mandarme los datos de §3 | Saber si el sitio existe para Google y Bing | Alto | Baja | 1 día |
 | 1.5 | Redirección www → 308 | Vercel → Domains | Consolidar señales | Medio | Baja | 10 minutos |
 | 1.6 | Coordenadas meta | **Hecho en este cambio** | Señal geográfica coherente | Bajo | — | — |
@@ -333,7 +349,7 @@ Plazos contados desde la fecha de inicio. "Dificultad" incluye quién tiene que 
 |---|---|---|---|---|---|---|
 | 2.1 | **H1 de la home con entidad y localidad** | Mantener la pregunta emocional como subtítulo y usar como H1 "Centro Sinapsis: centro interdisciplinario en Berazategui" o similar | La página principal se asocia a Berazategui | Medio-alto | Baja | 1 día |
 | 2.2 | H1 con "en Berazategui" en Terapia Ocupacional y Psicopedagogía | "Terapia ocupacional e integración sensorial en Berazategui", "Psicopedagogía en Berazategui" | Relevancia local de las dos especialidades | Medio | Baja | 1 día |
-| 2.3 | Anclar lo institucional en Berazategui | Cambiar "Zona Sur" a "Berazategui (Zona Sur)" en los H1 de centro terapéutico y discapacidad. Escribir "Villa España, Berazategui" en el pie y en el esquema (`postalCode` 1884) | Menos ambigüedad regional | Medio | Baja | 1 día |
+| 2.3 | Anclar lo institucional en Berazategui | Cambiar "Zona Sur" a "Berazategui (Zona Sur)" en los H1 de centro terapéutico y discapacidad. Sumar el código postal al esquema (`postalCode` B1884) | Menos ambigüedad regional | Medio | Baja | 1 día |
 | 2.4 | **Reseñas con ritmo constante** | Pedir la reseña al final de la 3.ª sesión, con el QR que ya existe (`google-perfil/qr-resenas`). Objetivo: 4 a 6 por mes. Responder todas. Nunca incentivar ni pedir que mencionen una localidad | Prominencia: es donde hoy se pierde contra centros más antiguos | Alto | Media (constancia) | Continuo; efecto en 3–6 meses |
 | 2.5 | **Doctoralia: ficha de centro y fichas de cada profesional** | Mismo nombre, dirección y teléfono. Servicios con los nombres que usa Doctoralia ("diagnóstico y tratamiento de niños con TEA", "estimulación temprana del lenguaje") | Aparecer en las páginas de Berazategui **y** de Varela, donde hoy aparecen Promed y Mdl | Alto | Media (versión gratis o paga) | 2 semanas |
 | 2.6 | Bing Places | Importar desde la ficha de Google | Presencia en Bing Maps, Copilot y parte de ChatGPT | Medio | Baja | 1 día |

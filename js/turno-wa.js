@@ -188,6 +188,7 @@
     if (st.dias.length) L.push(["dias", "Días: " + (st.dias[0] === "cualquiera" ? "cualquier día" : unirO(st.dias.map(function (d) { return buscar(DIAS, d)[2]; }))) + "."]);
     if (st.horas.length) L.push(["horas", "Horario: " + (st.horas[0] === "cualquiera" ? "cualquier horario" : unirO(st.horas.map(function (h) { return buscar(HORAS, h)[3]; }))) + "."]);
     if (st.obra) L.push(["obra", "Obra social / prepaga: " + st.obra + "."]);
+    if (st.barrio) L.push(["barrio", "Barrio / localidad: " + st.barrio + "."]);
     L.push(["fin", "¿Qué disponibilidad tienen? ¡Gracias!"]);
     return L;
   }
@@ -201,7 +202,7 @@
     opciones = opciones || {};
     estilos();
     var ubicacion = opciones.ubicacion || (origen && (origen.getAttribute("data-wa-selector") || origen.getAttribute("data-turno"))) || (origen && origen.classList && origen.classList.contains("fab") ? "boton-flotante" : "asistente");
-    var st = { para: "", area: opciones.area || areaDePagina(), dias: [], horas: [], nombre: "", edad: "", obra: "" };
+    var st = { para: "", area: opciones.area || areaDePagina(), dias: [], horas: [], nombre: "", edad: "", obra: "", barrio: "" };
     var paso = 0, cambio = "";
     var TOTAL = 5;
 
@@ -265,7 +266,8 @@
         return "<h3 tabindex='-1'>Últimos datos <span style='font-weight:600;color:#5a7583'>(opcionales)</span></h3><p class='tw-ayuda'>Nos ayudan a responderte más rápido. Podés dejarlos en blanco.</p><div class='tw-campos'>" +
           "<div class='tw-campo'><label for='tw-nombre'>Tu nombre</label><input id='tw-nombre' data-campo='nombre' autocomplete='given-name' maxlength='40' value='" + esc(st.nombre) + "'></div>" +
           (conEdad ? "<div class='tw-campo'><label for='tw-edad'>Edad de quien viene</label><input id='tw-edad' data-campo='edad' autocomplete='off' maxlength='20' placeholder='Ej: 4 años' value='" + esc(st.edad) + "'></div>" : "") +
-          "<div class='tw-campo'><label for='tw-obra'>Obra social o prepaga</label><input id='tw-obra' data-campo='obra' autocomplete='off' maxlength='60' placeholder='Ej: OSDE, IOMA, particular' value='" + esc(st.obra) + "'></div></div>" +
+          "<div class='tw-campo'><label for='tw-obra'>Obra social o prepaga</label><input id='tw-obra' data-campo='obra' autocomplete='off' maxlength='60' placeholder='Ej: OSDE, IOMA, particular' value='" + esc(st.obra) + "'></div>" +
+          "<div class='tw-campo'><label for='tw-barrio'>Barrio o localidad</label><input id='tw-barrio' data-campo='barrio' autocomplete='address-level2' maxlength='40' placeholder='Ej: Ranelagh, Bosques, Bernal' value='" + esc(st.barrio) + "'></div></div>" +
           "<p class='tw-nota'>No guardamos estos datos: solo arman el mensaje, que vos revisás y enviás desde tu WhatsApp. No hace falta contar detalles de salud por acá. <a href='privacidad.html'>Privacidad</a>.</p>";
       }
     ];
