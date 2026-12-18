@@ -140,6 +140,14 @@ Confirmado: licencias de conducir, aptos laborales y aptos para carreras que lo 
 65. ⚪ ¿Se puede publicar el **valor** del apto o un rango?
 66. ⚪ ¿Qué profesionales del equipo los realizan?
 
+## L. Visibilidad local (auditoría de diciembre 2026)
+
+Ver `AUDITORIA_SEO_GEO_LOCAL_2026-12.md`.
+
+67. 🟡 **Cómo llegar:** ¿qué líneas de colectivo paran cerca de la sede (Calle 27 y 139), y desde dónde vienen (Bosques, Zeballos, centro de Florencio Varela, Quilmes, Hudson)? Hoy la sección "Cómo llegar" de `centro-terapeutico-zona-sur.html` muestra distancias y enlaces a Google Maps; con las líneas confirmadas se pueden nombrar.
+68. 🟡 **Autoría de las guías:** ¿qué profesional revisa cada guía y autoriza figurar como "Revisado por Lic. … (M.P. …)"? Mejora la confianza de buscadores e IA en contenido de salud. Hace falta el permiso escrito de cada persona.
+69. 🔴 **Admisión:** sumar a la planilla de cada paciente nuevo **barrio, partido y "¿cómo nos conociste?"** (Google Maps / búsqueda en Google / Instagram / Facebook / recomendación de un profesional / escuela / obra social / familiar o conocido / otro). Es lo que permite confirmar por qué llegan más consultas de Florencio Varela.
+
 ---
 
 ## Configuraciones externas (no son preguntas: son tareas de quien administra las cuentas)

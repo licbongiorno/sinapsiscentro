@@ -327,6 +327,19 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 | 2.3 | H1 de centro terapéutico y discapacidad: "en Berazategui (Zona Sur)". Código postal B1884 y "Provincia de Buenos Aires" en el esquema |
 | 4.1 (en la web) | Esquema y `llms.txt` con el nombre "Centro Sinapsis Berazategui", ubicación "Berazategui, provincia de Buenos Aires, Argentina" y aclaración de que no es el Instituto Sinapsis de Rosario ni Sinapsis Consultora |
 
+**Segunda tanda (PR siguiente):**
+
+| Mejora | Qué se hizo |
+|---|---|
+| Títulos institucionales | "Equipo profesional", "Nuestra historia" y "Obras sociales y prepagas" ahora nombran Berazategui en el H1 (y en el título de las dos primeras) |
+| Dirección completa | Pie de página de 56 páginas: "Calle 27 Nº3907 esq. 139, Berazategui (B1884), Provincia de Buenos Aires". En la home se suma "Argentina" |
+| Barrio en todos los WhatsApp | Los enlaces fijos de WhatsApp agregan al final una línea "Barrio / localidad: " para completar (por JavaScript, en las 54 páginas con `js/consulta.js`) |
+| Enlaces internos | El pie de cada servicio enlaza a la home con el texto "Centro interdisciplinario en Berazategui" y a la nueva sección "Cómo llegar" |
+| Cómo llegar | Nueva sección en `centro-terapeutico-zona-sur.html` con distancias medidas desde 9 barrios y estaciones (Berazategui, Quilmes, Florencio Varela) y enlaces de Google Maps al recorrido en transporte público. No nombra líneas de colectivo hasta que el centro las confirme (DATOS #67) |
+| Velocidad | Google Analytics se carga cuando el navegador está libre (`requestIdleCallback`), en las 68 páginas y en los generadores. Se mantiene la carga en todas las visitas para no perder datos de ciudad en GA4 |
+| Sitemap | Fechas `lastmod` actualizadas: 0 avisos del validador |
+| Autoría y transporte | Quedaron como preguntas #67 a #69 en `DATOS_PENDIENTES_CENTRO_SINAPSIS.md` |
+
 Lo demás requiere cuentas, datos o decisiones del centro: ficha de Google, Doctoralia, Bing Places, Search Console, redirección www en Vercel, reseñas y menciones externas.
 
 

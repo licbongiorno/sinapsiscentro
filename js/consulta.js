@@ -119,6 +119,22 @@
     contenedor.appendChild(form);
   }
 
+  /* Los enlaces fijos de WhatsApp (wa.me con texto) suman una última línea
+   * "Barrio / localidad: " para que la familia la complete. Sirve para saber
+   * desde dónde llegan las consultas (ver AUDITORIA_SEO_GEO_LOCAL_2026-12.md).
+   * Es opcional: si no la completan, el mensaje sale igual. */
+  function agregarLineaBarrio() {
+    document.querySelectorAll('a[href*="wa.me/' + TEL + '?text="]').forEach(function (a) {
+      try {
+        var u = new URL(a.href);
+        var t = u.searchParams.get("text") || "";
+        if (/barrio|localidad/i.test(t)) return;
+        u.searchParams.set("text", t + "\nBarrio / localidad: ");
+        a.href = u.toString();
+      } catch (e) {}
+    });
+  }
+
   function agregarFab() {
     if (document.querySelector(".fab")) return;
     if (!document.querySelector(".svc-nav")) return; // sólo páginas de servicio
@@ -276,6 +292,7 @@
 
   document.querySelectorAll("[data-consulta]").forEach(armarFormulario);
   agregarFab();
+  agregarLineaBarrio();
   agregarPuenteSenales();
 
   /* ── 4) Puente después de "Señales…" en guías y servicios ─────────
