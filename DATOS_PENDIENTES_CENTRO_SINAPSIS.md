@@ -19,6 +19,12 @@ Este documento reúne todas las preguntas que el centro tiene que responder para
 - Las 30 coberturas por discapacidad del listado.
 - El circuito de reintegro sin CUD.
 - El permiso de las 3 personas cuyas reseñas se citan.
+- Confirmado el 18/12/2026:
+  - la psicología online es solo con Nicolás Bongiorno (pregunta 37);
+  - las 30 coberturas por discapacidad del listado siguen vigentes (pregunta 33, salvo identificar "OPSECOM" y "OSPI");
+  - "Primera entrevista en menos de 48 hs" se cumple (pregunta 55);
+  - "Turnos esta semana" es cierto (pregunta 56);
+  - el aviso "No es un servicio de urgencias", sin teléfonos de terceros, queda en la home y en llms.txt.
 
 Prioridad: 🔴 bloquea una página o un artículo · 🟡 mejora la confianza o la exactitud · ⚪ opcional.
 
