@@ -77,7 +77,7 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "MedicalClinic",
     "@id": "https://sinapsiscentro.com.ar/#organization",
     "name": "Centro Sinapsis",
     "alternateName": "Sinapsis – Centro de Salud Integral",
@@ -200,25 +200,43 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
 
   <!-- La home como página: conecta sitio, centro, FAQ y los fragmentos que conviene leer en voz alta. -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    "@id": "https://sinapsiscentro.com.ar/#webpage",
-    "url": "https://sinapsiscentro.com.ar/",
-    "name": "Centro interdisciplinario en Berazategui, Zona Sur | Sinapsis",
-    "description": "Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.",
-    "inLanguage": "es-AR",
-    "isPartOf": { "@id": "https://sinapsiscentro.com.ar/#website" },
-    "about": { "@id": "https://sinapsiscentro.com.ar/#organization" },
-    "mainEntity": { "@id": "https://sinapsiscentro.com.ar/#organization" },
-    "author": { "@id": "https://sinapsiscentro.com.ar/#organization" },
-    "publisher": { "@id": "https://sinapsiscentro.com.ar/#organization" },
-    "hasPart": { "@id": "https://sinapsiscentro.com.ar/#faq" },
-    "primaryImageOfPage": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp",
-    "lastReviewed": "2026-12-18",
-    "dateModified": "2026-12-18",
-    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".hero-facts", "#ficha .ficha-datos"] }
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "@id": "https://sinapsiscentro.com.ar/#webpage",
+  "url": "https://sinapsiscentro.com.ar/",
+  "name": "Centro interdisciplinario en Berazategui, Zona Sur | Sinapsis",
+  "description": "Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.",
+  "inLanguage": "es-AR",
+  "isPartOf": {
+    "@id": "https://sinapsiscentro.com.ar/#website"
+  },
+  "about": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "author": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "publisher": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "hasPart": {
+    "@id": "https://sinapsiscentro.com.ar/#faq"
+  },
+  "primaryImageOfPage": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp",
+  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".hero-facts",
+      "#ficha .ficha-datos"
+    ]
   }
+}
   </script>
 
   <!-- FAQ (mismas preguntas y respuestas de la sección #faq) para aparecer con desplegable en la búsqueda de Google -->
@@ -1668,6 +1686,8 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   animation:inTelon .9s var(--eio) forwards 4.75s}
 #intro .in-num b:last-child,#intro .in-pila span:last-child{animation-duration:.5s}
 @media (prefers-reduced-motion:reduce){.intro-on #intro{display:none!important}}
+#intro .in-sep{font-style:normal}#intro .in-br{display:none}
+@media (max-width:480px){#intro .in-sep{display:none}#intro .in-br{display:inline}#intro .in-ceja{line-height:1.6}}
 .intro-on body{overflow:hidden}
 #intro .in-fondo{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#0e4d5c 0%,#08202e 55%,#041219 100%)}
 /* borde del telón: una línea de luz que acompaña la subida */
@@ -1709,7 +1729,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 <div id="intro" aria-hidden="true">
   <div class="in-fondo"></div>
   <div class="in-caja">
-    <span class="m in-ceja"><span>Centro interdisciplinario · Berazategui</span></span>
+    <span class="m in-ceja"><span>Centro interdisciplinario<i class="in-sep"> · </i><br class="in-br">Berazategui</span></span>
     <p class="m in-nombre"><span>Centro <em>Sinapsis</em></span></p>
     <div class="in-linea"></div>
     <div class="in-areas">
