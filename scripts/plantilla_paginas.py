@@ -209,6 +209,13 @@ def page(p):
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{'noindex, nofollow' if p.get('borrador') else 'index, follow, max-image-preview:large'}">
 <link rel="canonical" href="{url}">
+<!-- meta geo y enlaces a llms: los mismos que agrega scripts/seo_geo.py (correrlo después de generar) -->
+<meta name="geo.region" content="AR-B">
+<meta name="geo.placename" content="Berazategui, Buenos Aires">
+<meta name="geo.position" content="-34.76;-58.21">
+<meta name="ICBM" content="-34.76, -58.21">
+<link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms.txt" title="Resumen del sitio para modelos de lenguaje (llms.txt)">
+<link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms-full.txt" title="Contenido completo del sitio en texto plano (llms-full.txt)">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.json">

@@ -11,12 +11,20 @@ if(location.hash)window.addEventListener("load",function(){var t=document.getEle
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"],a[href^="/#"]');if(a)document.documentElement.classList.add("cv-off");},true);
 window.addEventListener("hashchange",function(){if(document.documentElement.classList.contains("cv-off"))return;document.documentElement.classList.add("cv-off");var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){requestAnimationFrame(function(){t.scrollIntoView();});setTimeout(function(){t.scrollIntoView({behavior:"instant"});},700);}});</script>
 <script>try{if(localStorage.getItem("sinapsis_modo_accesible")==="1")document.documentElement.classList.add("modo-accesible");}catch(e){}</script>
+<script>/* intro de la home: se decide acá para que corra en CSS desde el primer pintado (ver #intro) */
+try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").matches)&&!document.documentElement.classList.contains("modo-accesible")&&!/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)&&!navigator.webdriver&&!location.hash&&sessionStorage.getItem("sinapsis_intro")!=="1"){sessionStorage.setItem("sinapsis_intro","1");document.documentElement.classList.add("intro-on");}}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Centro interdisciplinario en Berazategui, Zona Sur | Sinapsis</title>
 
   <!-- SEO -->
   <meta name="description" content="Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.">
   <link rel="canonical" href="https://sinapsiscentro.com.ar/">
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Berazategui, Buenos Aires">
+  <meta name="geo.position" content="-34.76;-58.21">
+  <meta name="ICBM" content="-34.76, -58.21">
+  <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms.txt" title="Resumen del sitio para modelos de lenguaje (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms-full.txt" title="Contenido completo del sitio en texto plano (llms-full.txt)">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -69,7 +77,7 @@ window.addEventListener("hashchange",function(){if(document.documentElement.clas
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalBusiness",
+    "@type": "MedicalClinic",
     "@id": "https://sinapsiscentro.com.ar/#organization",
     "name": "Centro Sinapsis",
     "alternateName": "Sinapsis – Centro de Salud Integral",
@@ -82,6 +90,19 @@ window.addEventListener("hashchange",function(){if(document.documentElement.clas
     "photo": [{"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp", "caption": "Fachada de Centro Sinapsis en Calle 27 Nº3907 esquina 139, Berazategui.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-recepcion-sala-de-espera-1500.webp", "caption": "Recepción y sala de espera de Centro Sinapsis.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-sala-de-espera-rincon-infantil-1500.webp", "caption": "Rincón infantil de la sala de espera, con mesita, sillitas y juguete didáctico.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-infantil-1500.webp", "caption": "Consultorio infantil con mesa, sillas y material de juego para los más chicos.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-2-1500.webp", "caption": "Consultorio con escritorio, sillas y alfombra.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-1500.webp", "caption": "Consultorio para la atención individual.", "width": 1500, "height": 1000}],
     "telephone": "+5491168567160",
     "email": "sinapsisdatos@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "turnos y consultas",
+      "telephone": "+5491168567160",
+      "email": "sinapsisdatos@gmail.com",
+      "url": "https://wa.me/5491168567160",
+      "availableLanguage": "es",
+      "areaServed": "AR",
+      "hoursAvailable": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+      ]
+    },
     "areaServed": [
       { "@type": "City", "name": "Berazategui" },
       { "@type": "City", "name": "Quilmes" },
@@ -177,11 +198,54 @@ window.addEventListener("hashchange",function(){if(document.documentElement.clas
   }
   </script>
 
+  <!-- La home como página: conecta sitio, centro, FAQ y los fragmentos que conviene leer en voz alta. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalWebPage",
+  "@id": "https://sinapsiscentro.com.ar/#webpage",
+  "url": "https://sinapsiscentro.com.ar/",
+  "name": "Centro interdisciplinario en Berazategui, Zona Sur | Sinapsis",
+  "description": "Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.",
+  "inLanguage": "es-AR",
+  "isPartOf": {
+    "@id": "https://sinapsiscentro.com.ar/#website"
+  },
+  "about": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "mainEntity": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "author": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "publisher": {
+    "@id": "https://sinapsiscentro.com.ar/#organization"
+  },
+  "hasPart": {
+    "@id": "https://sinapsiscentro.com.ar/#faq"
+  },
+  "primaryImageOfPage": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp",
+  "lastReviewed": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".hero-facts",
+      "#ficha .ficha-datos"
+    ]
+  }
+}
+  </script>
+
   <!-- FAQ (mismas preguntas y respuestas de la sección #faq) para aparecer con desplegable en la búsqueda de Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://sinapsiscentro.com.ar/#faq",
+    "isPartOf": { "@id": "https://sinapsiscentro.com.ar/#webpage" },
     "mainEntity": [
       {
         "@type": "Question",
@@ -191,17 +255,17 @@ window.addEventListener("hashchange",function(){if(document.documentElement.clas
       {
         "@type": "Question",
         "name": "¿Atienden obras sociales y prepagas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Podés consultar con cualquier obra social o prepaga por reintegro: abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra página de coberturas por discapacidad." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí, por reintegro: podés consultar con cualquier obra social o prepaga. Abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra página de coberturas por discapacidad." }
       },
       {
         "@type": "Question",
         "name": "¿Qué pasa si mi hijo/a tiene CUD?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Lo atendemos: trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo." }
       },
       {
         "@type": "Question",
         "name": "¿Cómo sé qué profesional me corresponde?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Eso es exactamente lo que resolvemos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No hace falta que lo sepas de antemano: lo definimos juntos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento." }
       },
       {
         "@type": "Question",
@@ -384,7 +448,7 @@ nav.solid {
 }
 
 .nav-burger {
-  display: none; width: 42px; height: 42px; border: none; background: rgba(126,214,228,0.1);
+  display: none; width: 44px; height: 44px; border: none; background: rgba(126,214,228,0.1);
   border-radius: 10px; cursor: pointer; flex-shrink: 0;
   align-items: center; justify-content: center; gap: 4px; flex-direction: column; order: 1;
   transition: transform 0.15s;
@@ -529,7 +593,7 @@ nav.solid {
 .btn-hero-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); color: white; }
 
 .hero-recursos-link {
-  display: block; text-align: center; margin-top: 22px;
+  display: block; text-align: center; margin-top: 10px; padding: 14px 0;
   color: var(--teal-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
   letter-spacing: 0.02em; opacity: 0.85; transition: opacity 0.2s, color 0.2s;
   animation: fadeUp 1s 0.5s var(--easing) both;
@@ -607,7 +671,7 @@ nav.solid {
 .scroll-wheel {
   width: 3px; height: 8px; background: rgba(255,255,255,0.6);
   border-radius: 2px; position:absolute; top:7px; left:50%;
-  animation: wheel 2s infinite;
+  animation: wheel 2s 4; /* unas vueltas y se detiene: nada infinito que distraiga */
 }
 @keyframes wheel { 0%{opacity:1;transform:translateX(-50%) translateY(0);} 80%{opacity:0;transform:translateX(-50%) translateY(13px);} 100%{opacity:0;transform:translateX(-50%) translateY(0);} }
 .hero-scroll-hint p {
@@ -850,7 +914,7 @@ body.menu-open #btnAccesibilidad { opacity: 0; pointer-events: none; }
   display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
 }
 .tab-btn {
-  padding: 10px 24px; border-radius: 50px; border: none; cursor: pointer;
+  min-height: 44px; padding: 10px 24px; border-radius: 50px; border: none; cursor: pointer;
   font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 600;
   letter-spacing: 0.04em; transition: background 0.25s var(--easing), color 0.25s var(--easing), border-color 0.25s var(--easing), box-shadow 0.25s var(--easing), transform 0.15s;
   background: white; color: var(--text-soft);
@@ -1279,6 +1343,36 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 @media (max-width: 768px) { .go-top { display: none; } }
 .go-top svg { stroke: white; fill: none; width: 18px; height: 18px; stroke-width:2.5; }
 
+/* ═══ FICHA DEL CENTRO ═══ */
+#ficha { background: var(--bg); padding: 100px 6%; }
+.ficha-inner { max-width: 1160px; margin: 0 auto; }
+.ficha-cab .section-body { margin-top: 12px; max-width: 52ch; }
+.ficha-cifras { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid rgba(14,77,92,.14); border-bottom: 1px solid rgba(14,77,92,.14); }
+.ficha-cifras li { padding: 26px 20px; display: grid; gap: 6px; align-content: start; }
+.ficha-cifras li + li { border-left: 1px solid rgba(14,77,92,.14); }
+.ficha-cifras b { font: 500 clamp(2.4rem, 5vw, 3.4rem)/1 'Playfair Display', serif; color: var(--navy); font-variant-numeric: tabular-nums; }
+.ficha-cifras li > span { color: var(--text-mid); font-size: .92rem; line-height: 1.45; }
+.ficha-cifras a { color: var(--teal-texto); }
+.ficha-datos { margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 32px; }
+.ficha-datos > div { padding: 16px 0; border-bottom: 1px solid rgba(14,77,92,.1); }
+.ficha-datos dt { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-texto); margin-bottom: 6px; }
+.ficha-datos dd { margin: 0; color: var(--text); font-size: .95rem; line-height: 1.6; }
+.ficha-datos a { color: var(--teal-texto); font-weight: 700; display: inline-block; padding: 10px 0; margin: -10px 0; }
+.ficha-aviso { margin: 28px 0 0; padding: 14px 18px; border-left: 3px solid var(--warm); background: var(--warm-lt); color: var(--text); border-radius: 0 12px 12px 0; font-size: .92rem; line-height: 1.55; }
+@media (max-width: 900px) {
+  .ficha-cifras { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ficha-cifras li:nth-child(3) { border-left: 0; }
+  .ficha-cifras li:nth-child(n+3) { border-top: 1px solid rgba(14,77,92,.14); }
+  .ficha-datos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  #ficha { padding: 64px 5%; }
+  .ficha-cifras { margin-top: 28px; }
+  .ficha-cifras li { padding: 18px 12px; }
+  .ficha-datos { grid-template-columns: 1fr; margin-top: 20px; }
+  .ficha-datos > div { padding: 12px 0; }
+}
+
 /* ═══════════════════════════════════
    CREDENCIALES / CONFIANZA
 ═══════════════════════════════════ */
@@ -1321,7 +1415,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 .matriculas h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.25; color: #fff; margin: 0 0 12px; text-wrap: balance; }
 .matriculas-texto > p { color: rgba(255,255,255,0.72); font-size: 0.95rem; line-height: 1.7; margin: 0; }
 .verificar { margin-top: 18px; border-top: 1px solid rgba(126,214,228,0.18); padding-top: 14px; }
-.verificar summary { cursor: pointer; color: var(--teal-soft); font-weight: 700; font-size: 0.92rem; list-style: none; display: flex; align-items: center; gap: 8px; }
+.verificar summary { min-height: 44px; cursor: pointer; color: var(--teal-soft); font-weight: 700; font-size: 0.92rem; list-style: none; display: flex; align-items: center; gap: 8px; }
 .verificar summary::-webkit-details-marker { display: none; }
 .verificar summary::after { content: '+'; font-size: 1.2rem; line-height: 1; transition: transform 0.3s var(--easing); }
 .verificar[open] summary::after { transform: rotate(45deg); }
@@ -1571,247 +1665,101 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   <link rel="stylesheet" href="css/talleres.css">
   <link rel="stylesheet" href="css/accesibilidad.css">
   <link rel="stylesheet" href="css/movimiento.css">
+  <link rel="stylesheet" href="css/inicio-movimiento.css">
 </head>
 <body>
-<!-- ═══ ANIMACIÓN DE INICIO: "Todas las disciplinas, un mismo equipo" ═══
-     Cuenta de qué se trata el centro en ~5 s: un núcleo se enciende y, una a
-     una, aparecen las seis áreas (psicología, psicopedagogía, fonoaudiología,
-     terapia ocupacional, kinesiología y evaluaciones) unidas por impulsos,
-     con los programas (estimulación temprana y cognitiva, alfabetización y
-     orientación vocacional) en una línea de texto debajo;
-     las áreas se conectan entre sí (trabajo interdisciplinario), convergen al
-     centro y se revela la marca con el lema. Al salir, la pantalla se recoge
-     hacia el logo del menú. Una sola vez por sesión. No se muestra con
-     "reducir movimiento", en el modo accesible, a buscadores/bots ni al entrar
-     con un enlace a una sección (#servicios, etc.). Un toque o cualquier tecla
-     la saltea. Es decorativa (aria-hidden): el contenido ya está cargado
-     debajo. Solo CSS + SVG (animaciones CSS: siguen fluidas aunque la página
-     esté cargando); no descarga nada extra. -->
+<!-- ═══ ANIMACIÓN DE INICIO (~5,5 s) ═══
+     Cuenta de qué se trata el sitio: nombre y rubro, las seis áreas una tras
+     otra (texto con máscara y contador "01 / 06"), la frase de propósito y un
+     telón que sube y revela el inicio.
+     - Solo en la home y una vez por sesión (sessionStorage "sinapsis_intro").
+     - Se decide en el <head> (clase html.intro-on), así la primera fase corre
+       en CSS desde el primer pintado; el contenido ya está renderizado debajo.
+     - Cualquier gesto (rueda, scroll, tecla, toque o clic) la acelera hasta el
+       final: no corta en seco, termina con el telón.
+     - No se muestra con "reducir movimiento", modo accesible, bots ni al
+       entrar con #ancla. Es decorativa (aria-hidden). -->
 <style id="introCss">
-#intro{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);
-  position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;overflow:hidden;cursor:pointer;
-  background:radial-gradient(120% 90% at 50% 45%,#0e4d5c 0%,#08202e 56%,#041219 100%);
-  transition:clip-path .8s cubic-bezier(.7,0,.25,1),opacity .45s ease .4s}
-#intro::before{content:"";position:absolute;inset:-20%;pointer-events:none;
-  background:radial-gradient(38% 32% at 50% 47%,rgba(42,174,194,.26),transparent 70%);
-  animation:inRespira 3.2s ease-in-out infinite alternate}
-#intro::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(70% 60% at 50% 50%,transparent 55%,rgba(2,10,15,.55) 100%)}
-#intro.salir{opacity:0;pointer-events:none}
-#intro.salir .in-escena,#intro.salir .in-saltar,#intro.salir .in-progreso{opacity:0;scale:.94;transition:opacity .3s,scale .45s var(--eio)}
-#intro .in-polvo{position:absolute;inset:0;pointer-events:none}
-#intro .in-polvo i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#bff4fb;opacity:0;
-  box-shadow:0 0 6px #7ed6e4;animation:inPolvo var(--t) linear var(--d) infinite}
-#intro .in-escena{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;
-  translate:var(--rx,0) var(--ry,0);transition:translate .8s var(--eo)}
-#intro .in-ceja{margin:0 0 clamp(6px,2vh,18px);color:#7ed6e4;font:700 clamp(.66rem,2.6vw,.78rem)/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;opacity:0;translate:0 8px;
-  animation:inSube .6s var(--eo) forwards .25s,inSale .4s ease forwards 2.7s}
-#intro .in-escenario{position:relative;width:min(88vw,64vh,540px);aspect-ratio:1;container-type:inline-size}
-#intro svg.in-red{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#intro .in-red-g{animation:inApaga .55s ease forwards 2.95s}
-#intro .in-orbita{fill:none;stroke:#7ed6e4;stroke-width:.22;stroke-dasharray:.5 1.4;opacity:0;transform-box:fill-box;transform-origin:center;
-  animation:inAparece 1.2s ease forwards .15s,inGira 24s linear infinite}
-#intro .in-orbita2{fill:none;stroke:#2aaec2;stroke-width:.18;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;
-  animation:inTrazoSuave 1.6s var(--eo) forwards .2s}
-#intro .in-rayo{stroke:url(#inGrad);stroke-width:.42;stroke-linecap:round;fill:none;stroke-dasharray:100;stroke-dashoffset:100;
-  animation:inTrazo .5s var(--eo) forwards var(--d)}
-#intro .in-cuerda{stroke:#7ed6e4;stroke-width:.3;stroke-linecap:round;fill:none;opacity:.45;stroke-dasharray:100;stroke-dashoffset:100;
-  animation:inTrazo .55s var(--eio) forwards var(--d)}
-#intro .in-chispa{stroke:#e9fdff;stroke-width:1;stroke-linecap:round;fill:none;stroke-dasharray:10 100;stroke-dashoffset:10;opacity:0;
-  filter:drop-shadow(0 0 1.4px #7ed6e4);animation:inChispa .5s cubic-bezier(.65,0,.35,1) forwards var(--d)}
-#intro .in-nucleo{fill:#e9fdff;transform-box:fill-box;transform-origin:center;opacity:0;scale:.5;filter:drop-shadow(0 0 2px #2aaec2);
-  animation:inPop .5s var(--eo) forwards .1s,inLate 1.1s ease-in-out infinite alternate .6s}
-#intro .in-halo{fill:none;stroke:#7ed6e4;stroke-width:.3;transform-box:fill-box;transform-origin:center;opacity:0;
-  animation:inHalo 1.1s var(--eo) forwards var(--d)}
-#intro .in-destello{fill:url(#inFlash);transform-box:fill-box;transform-origin:center;opacity:0;scale:.2;
-  animation:inDestello .9s var(--eo) forwards 3.1s}
-/* las seis áreas */
-#intro .in-nodo{position:absolute;left:50%;top:50%;width:clamp(44px,14cqw,68px);aspect-ratio:1;
-  translate:calc(-50% + var(--x) * 1cqw) calc(-50% + var(--y) * 1cqw);
-  animation:inReune .55s var(--eio) forwards 2.95s}
-#intro .in-burbuja{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;color:#e9fdff;
-  background:radial-gradient(circle at 32% 28%,rgba(126,214,228,.28),rgba(8,32,46,.92) 70%);
-  border:1px solid rgba(126,214,228,.5);box-shadow:0 0 0 5px rgba(42,174,194,.07),0 0 22px rgba(42,174,194,.35);
-  opacity:0;scale:.6;filter:blur(6px);animation:inNodo .6s var(--eo) forwards var(--d)}
-#intro .in-burbuja::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid #7ed6e4;opacity:0;
-  animation:inOnda .9s var(--eo) forwards calc(var(--d) + .05s)}
-#intro .in-burbuja svg{width:54%;height:54%;fill:currentColor}
-#intro .in-burbuja .in-suave{fill:#7ed6e4;opacity:.38}
-#intro .in-nombre{position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 6px;width:max-content;max-width:30cqw;text-align:center;
-  color:rgba(233,253,255,.9);font:600 clamp(.66rem,2.7vw,.82rem)/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;
-  opacity:0;animation:inNombre .5s var(--eo) forwards calc(var(--d) + .12s),inSale .3s ease forwards 2.7s}
-#intro .in-arriba .in-nombre{top:auto;bottom:calc(100% + 7px);translate:-50% -6px}
-/* programas: línea de texto debajo de la red */
-#intro .in-programas{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;max-width:min(92vw,760px);margin:clamp(20px,4vh,34px) 0 0;
-  color:rgba(233,253,255,.8);font:500 clamp(.68rem,2.8vw,.8rem)/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.02em;
-  animation:inSale .35s ease forwards 2.75s}
-#intro .in-programas span{display:inline-flex;align-items:center;gap:7px;opacity:0;translate:0 6px;animation:inSube .5s var(--eo) forwards;animation-delay:calc(1.55s + var(--k) * 90ms)}
-#intro .in-programas span:not(.in-prog-t)::before{content:"";width:4px;height:4px;border-radius:50%;background:#7ed6e4;box-shadow:0 0 6px #2aaec2}
-#intro .in-programas .in-prog-t{flex-basis:100%;justify-content:center;color:#7ed6e4;font-weight:700;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;font-size:.85em}
-/* la marca */
-#intro .in-marca-g{position:absolute;left:0;right:0;top:33%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
-#intro .in-logo{width:26%;aspect-ratio:1;opacity:0;scale:.86;clip-path:circle(0% at 50% 50%);filter:drop-shadow(0 0 18px rgba(126,214,228,.6));
-  animation:inLogo .8s var(--eo) forwards 3.15s,inBrillo 2.4s ease-in-out infinite alternate 3.9s}
-#intro .in-marca{margin:5% 0 0;color:#fff;font:700 clamp(1.05rem,4.6vw,1.5rem)/1.2 'Playfair Display',Georgia,serif;letter-spacing:.32em;text-indent:.32em;white-space:nowrap}
-#intro .in-marca span{display:inline-block;opacity:0;translate:0 .5em;filter:blur(4px);
-  animation:inPalabra .5s var(--eo) forwards;animation-delay:calc(3.4s + var(--i) * 30ms)}
-#intro .in-lema{position:relative;display:inline-block;margin:12px 0 0;padding-bottom:8px;color:#7ed6e4;font:600 clamp(.92rem,3.8vw,1.1rem)/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em}
-#intro .in-lema span{display:inline-block;opacity:0;translate:0 10px;filter:blur(3px);animation:inPalabra .55s var(--eo) forwards}
-#intro .in-lema span:nth-child(1){animation-delay:3.85s}
-#intro .in-lema span:nth-child(2){animation-delay:3.97s}
-#intro .in-lema span:nth-child(3){animation-delay:4.09s;color:#fff;text-shadow:0 0 14px rgba(126,214,228,.7)}
-#intro .in-lema::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,#7ed6e4 30%,#fff 50%,#7ed6e4 70%,transparent);scale:0 1;opacity:.9;
-  animation:inLinea .7s var(--eo) forwards 4.2s}
-#intro .in-sub{margin:10px 0 0;color:rgba(233,253,255,.62);font:500 clamp(.7rem,2.9vw,.82rem)/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  letter-spacing:.14em;text-transform:uppercase;opacity:0;translate:0 6px;animation:inSube .6s var(--eo) forwards 4.35s}
-#intro .in-saltar{position:absolute;z-index:1;bottom:max(26px,calc(env(safe-area-inset-bottom) + 14px));left:0;right:0;text-align:center;color:rgba(255,255,255,.5);
-  font:600 .75rem system-ui,sans-serif;letter-spacing:.08em;opacity:0;translate:0 8px;animation:inSube .5s ease forwards .8s}
-#intro .in-progreso{position:absolute;z-index:1;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:64px;height:2px;translate:-50% 0;border-radius:2px;
-  background:rgba(255,255,255,.14);overflow:hidden}
-#intro .in-progreso::after{content:"";position:absolute;inset:0;background:#7ed6e4;transform-origin:left;scale:0 1;animation:inProg var(--dur,5.3s) linear forwards}
+#intro{display:none}
+.intro-on #intro{--eo:cubic-bezier(.22,1,.36,1);--eio:cubic-bezier(.76,0,.24,1);
+  position:fixed;inset:0;z-index:2147483000;display:block;pointer-events:auto;cursor:pointer;
+  animation:inTelon .9s var(--eio) forwards 4.75s}
+#intro .in-num b:last-child,#intro .in-pila span:last-child{animation-duration:.5s}
+@media (prefers-reduced-motion:reduce){.intro-on #intro{display:none!important}}
+#intro .in-sep{font-style:normal}#intro .in-br{display:none}
+@media (max-width:480px){#intro .in-sep{display:none}#intro .in-br{display:inline}#intro .in-ceja{line-height:1.6}}
+.intro-on body{overflow:hidden}
+#intro .in-fondo{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#0e4d5c 0%,#08202e 55%,#041219 100%)}
+/* borde del telón: una línea de luz que acompaña la subida */
+#intro .in-fondo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,#7ed6e4 20%,#fff 50%,#7ed6e4 80%,transparent);opacity:0;animation:inSube .3s ease forwards 4.7s}
+#intro .in-caja{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:0 clamp(24px,8vw,120px);max-width:1180px;margin:0 auto;color:#e9fdff;
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;animation:inSalir .5s var(--eio) forwards 4.6s}
+#intro .m{display:block;overflow:hidden;padding-bottom:.08em}
+#intro .m>span{display:block;translate:0 105%;animation:inM .8s var(--eo) forwards var(--d,0s)}
+#intro .in-ceja{font-size:clamp(.7rem,2.6vw,.85rem);font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#7ed6e4;--d:.1s}
+#intro .in-nombre{margin:.25em 0 0;font:500 clamp(2.4rem,9vw,5.6rem)/1 'Playfair Display',Georgia,serif;letter-spacing:-.01em;--d:.25s}
+#intro .in-nombre em{font-style:italic;color:#7ed6e4}
+#intro .in-linea{height:1px;margin:clamp(18px,4vh,34px) 0;background:rgba(126,214,228,.35);transform-origin:left;scale:0 1;animation:inLinea 1s var(--eo) forwards .55s}
+#intro .in-areas{display:flex;align-items:baseline;gap:clamp(14px,3vw,28px)}
+#intro .in-cont{flex:none;font:700 clamp(.8rem,2.6vw,1rem)/1 'Nunito',system-ui,sans-serif;letter-spacing:.08em;color:#7ed6e4;font-variant-numeric:tabular-nums;
+  opacity:0;animation:inSube .4s ease forwards .85s}
+#intro .in-num{display:inline-block;position:relative;overflow:hidden;height:1em;vertical-align:-.1em;width:1.3em}
+#intro .in-num b{position:absolute;inset:0;font-weight:700;translate:0 110%;animation:inPasa .45s var(--eo) forwards var(--d)}
+#intro .in-num b:last-child{animation-name:inQueda}
+#intro .in-pila{position:relative;flex:1;height:1.15em;overflow:hidden;font:500 clamp(1.7rem,6.2vw,3.6rem)/1.15 'Playfair Display',Georgia,serif}
+#intro .in-pila span{position:absolute;left:0;top:0;white-space:nowrap;translate:0 110%;animation:inPasa .45s var(--eo) forwards var(--d)}
+#intro .in-pila span:last-child{animation-name:inQueda}
+#intro .in-proposito{margin:clamp(20px,5vh,40px) 0 0;max-width:34ch;font-size:clamp(1rem,3.4vw,1.35rem);line-height:1.45;color:rgba(233,253,255,.85)}
+#intro .in-proposito .m>span{--d:3.75s}
+#intro .in-proposito .m:nth-child(2)>span{--d:3.87s}
+#intro .in-saltar{position:absolute;left:0;right:0;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));text-align:center;
+  font:600 .75rem system-ui,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.5);opacity:0;animation:inSube .5s ease forwards .9s,inSalir .4s ease forwards 4.5s}
 #intro .in-mouse{display:none}
 @media (hover:hover) and (pointer:fine){#intro .in-mouse{display:inline}#intro .in-tactil{display:none}}
-@keyframes inRespira{from{opacity:.55;scale:.95}to{opacity:1;scale:1.08}}
-@keyframes inPolvo{0%{opacity:0;transform:translate(0,0)}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
-@keyframes inAparece{to{opacity:.55}}
-@keyframes inGira{to{rotate:360deg}}
-@keyframes inTrazo{to{stroke-dashoffset:0}}
-@keyframes inTrazoSuave{0%{opacity:0}30%{opacity:.35}100%{opacity:.35;stroke-dashoffset:0}}
-@keyframes inChispa{0%{opacity:0;stroke-dashoffset:10}15%{opacity:1}85%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
-@keyframes inPop{to{opacity:1;scale:1}}
-@keyframes inLate{from{fill:#bff4fb}to{fill:#fff}}
-@keyframes inHalo{0%{opacity:.85;scale:1}100%{opacity:0;scale:4.2}}
-@keyframes inDestello{0%{opacity:0;scale:.2}25%{opacity:1}100%{opacity:0;scale:1.5}}
-@keyframes inApaga{to{opacity:.14}}
-@keyframes inNodo{to{opacity:1;scale:1;filter:blur(0)}}
-@keyframes inOnda{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.9}}
-@keyframes inNombre{to{opacity:1;translate:-50% 0}}
-@keyframes inReune{to{translate:-50% -50%;scale:.35;opacity:0}}
-@keyframes inLogo{to{opacity:1;scale:1;clip-path:circle(75% at 50% 50%)}}
-@keyframes inBrillo{from{filter:drop-shadow(0 0 14px rgba(126,214,228,.45))}to{filter:drop-shadow(0 0 26px rgba(126,214,228,.85))}}
-@keyframes inSube{to{opacity:1;translate:0 0}}
-@keyframes inSale{to{opacity:0}}
-@keyframes inPalabra{to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes inM{to{translate:0 0}}
+@keyframes inSube{to{opacity:1}}
 @keyframes inLinea{to{scale:1 1}}
-@keyframes inProg{to{scale:1 1}}
+@keyframes inPasa{0%{translate:0 110%}24%,80%{translate:0 0}100%{translate:0 -110%}}
+@keyframes inQueda{0%{translate:0 110%}100%{translate:0 0}}
+@keyframes inSalir{to{opacity:0;translate:0 -24px}}
+@keyframes inTelon{to{translate:0 -100%}}
 </style>
-<div id="intro" aria-hidden="true" hidden>
-  <div class="in-polvo"></div>
-  <div class="in-escena">
-    <p class="in-ceja">Todas las disciplinas, un mismo equipo</p>
-    <div class="in-escenario">
-      <svg class="in-red" viewBox="-50 -50 100 100">
-        <defs>
-          <linearGradient id="inGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ed6e4"/><stop offset="1" stop-color="#2aaec2"/></linearGradient>
-          <radialGradient id="inFlash"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#bff4fb" stop-opacity=".8"/><stop offset="1" stop-color="#2aaec2" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g class="in-red-g">
-          <circle class="in-orbita" r="36"/>
-          <circle class="in-orbita2" r="42" pathLength="100"/>
-          <!-- del núcleo a cada área -->
-          <path pathLength="100" class="in-rayo" style="--d:0.35s" d="M0 -4.2L0 -27.4"/>
-          <path pathLength="100" class="in-rayo" style="--d:0.51s" d="M3.64 -2.1L23.73 -13.7"/>
-          <path pathLength="100" class="in-rayo" style="--d:0.67s" d="M3.64 2.1L23.73 13.7"/>
-          <path pathLength="100" class="in-rayo" style="--d:0.83s" d="M0 4.2L0 27.4"/>
-          <path pathLength="100" class="in-rayo" style="--d:0.99s" d="M-3.64 2.1L-23.73 13.7"/>
-          <path pathLength="100" class="in-rayo" style="--d:1.15s" d="M-3.64 -2.1L-23.73 -13.7"/>
-          <!-- las áreas se conectan entre sí -->
-          <path pathLength="100" class="in-cuerda" style="--d:1.45s" d="M7.45 -31.7L23.73 -22.3"/>
-          <path pathLength="100" class="in-cuerda" style="--d:1.52s" d="M31.18 -9.4L31.18 9.4"/>
-          <path pathLength="100" class="in-cuerda" style="--d:1.59s" d="M23.73 22.3L7.45 31.7"/>
-          <path pathLength="100" class="in-cuerda" style="--d:1.66s" d="M-7.45 31.7L-23.73 22.3"/>
-          <path pathLength="100" class="in-cuerda" style="--d:1.73s" d="M-31.18 9.4L-31.18 -9.4"/>
-          <path pathLength="100" class="in-cuerda" style="--d:1.80s" d="M-23.73 -22.3L-7.45 -31.7"/>
-          <!-- impulsos: salen del núcleo y, al final, vuelven todos juntos -->
-          <path pathLength="100" class="in-chispa" style="--d:0.42s" d="M0 -4.2L0 -27.4"/>
-          <path pathLength="100" class="in-chispa" style="--d:0.58s" d="M3.64 -2.1L23.73 -13.7"/>
-          <path pathLength="100" class="in-chispa" style="--d:0.74s" d="M3.64 2.1L23.73 13.7"/>
-          <path pathLength="100" class="in-chispa" style="--d:0.90s" d="M0 4.2L0 27.4"/>
-          <path pathLength="100" class="in-chispa" style="--d:1.06s" d="M-3.64 2.1L-23.73 13.7"/>
-          <path pathLength="100" class="in-chispa" style="--d:1.22s" d="M-3.64 -2.1L-23.73 -13.7"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.500s" d="M0 -27.4L0 -4.2"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.535s" d="M23.73 -13.7L3.64 -2.1"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.570s" d="M23.73 13.7L3.64 2.1"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.605s" d="M0 27.4L0 4.2"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.640s" d="M-23.73 13.7L-3.64 2.1"/>
-          <path pathLength="100" class="in-chispa in-vuelta" style="--d:2.675s" d="M-23.73 -13.7L-3.64 -2.1"/>
-        </g>
-        <circle class="in-halo" style="--d:.15s" r="4.2"/>
-        <circle class="in-halo" style="--d:3.02s" r="4.2"/>
-        <circle class="in-halo" style="--d:3.2s" r="4.2"/>
-        <circle class="in-halo" style="--d:3.38s" r="4.2"/>
-        <circle class="in-nucleo" r="2.2"/>
-        <circle class="in-destello" r="24"/>
-      </svg>
-      <div class="in-nodo in-arriba" style="--x:0;--y:-36;--d:0.62s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,152v64a8,8,0,0,1-8,8H160a72,72,0,0,1-67.9-48H96a72,72,0,0,0,72-72h0a71.83,71.83,0,0,0-4.07-23.88h0A72,72,0,0,1,232,152Z"/><path d="M169.57,72.59A80,80,0,0,0,16,104v64a16,16,0,0,0,16,16H86.67A80.15,80.15,0,0,0,160,232h64a16,16,0,0,0,16-16V152A80,80,0,0,0,169.57,72.59ZM32,104a64,64,0,1,1,64,64H32ZM224,216H160a64.14,64.14,0,0,1-55.68-32.43A79.93,79.93,0,0,0,174.7,89.71,64,64,0,0,1,224,152Z"/></svg></span><span class="in-nombre">Psicología</span></div>
-      <div class="in-nodo" style="--x:31.18;--y:-18;--d:0.78s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,56V200H160a32,32,0,0,0-32,32V88a32,32,0,0,1,32-32Z"/><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></svg></span><span class="in-nombre">Psicopedagogía</span></div>
-      <div class="in-nodo" style="--x:31.18;--y:18;--d:0.94s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M208,104c0,40-14.44,72-48,112-8.07,9.77-18.34,16-32,16a44,44,0,0,1-44-44c0-41.49-36-28-36-84a80,80,0,0,1,160,0Z"/><path d="M216,104a8,8,0,0,1-16,0,72,72,0,0,0-144,0c0,26.7,8.53,34.92,17.57,43.64C82.21,156,92,165.41,92,188a36,36,0,0,0,36,36c10.24,0,18.45-4.16,25.83-13.09a8,8,0,1,1,12.34,10.18C155.81,233.64,143,240,128,240a52.06,52.06,0,0,1-52-52c0-15.79-5.68-21.27-13.54-28.84C52.46,149.5,40,137.5,40,104a88,88,0,0,1,176,0Zm-38.13,57.08A8,8,0,0,0,166.93,164,8,8,0,0,1,152,160c0-9.33,4.82-15.76,10.4-23.2,6.37-8.5,13.6-18.13,13.6-32.8a48,48,0,0,0-96,0,8,8,0,0,0,16,0,32,32,0,0,1,64,0c0,9.33-4.82,15.76-10.4,23.2-6.37,8.5-13.6,18.13-13.6,32.8a24,24,0,0,0,44.78,12A8,8,0,0,0,177.87,161.08Z"/></svg></span><span class="in-nombre">Fonoaudiología</span></div>
-      <div class="in-nodo" style="--x:0;--y:36;--d:1.10s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M16,152H48v56H16a8,8,0,0,1-8-8V160A8,8,0,0,1,16,152ZM192.54,40A39.12,39.12,0,0,0,156,64a39.12,39.12,0,0,0-36.54-24C97.67,40,80,58.31,80,80c0,14.56,7,27.71,16.73,40H140a20,20,0,0,1,0,40h4l37.78-8.68C203.82,135.07,232,109.23,232,80,232,58.31,214.33,40,192.54,40Z"/><path d="M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM119.46,48A31.15,31.15,0,0,1,148.6,67a8,8,0,0,0,14.8,0,31.15,31.15,0,0,1,29.14-19C209.59,48,224,62.65,224,80c0,19.51-15.79,41.58-45.66,63.9l-11.09,2.55A28,28,0,0,0,140,112H100.68C92.05,100.36,88,90.12,88,80,88,62.65,102.41,48,119.46,48ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z"/></svg></span><span class="in-nombre">Terapia<br>Ocupacional</span></div>
-      <div class="in-nodo" style="--x:-31.18;--y:18;--d:1.26s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M232,102c0,66-104,122-104,122S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32A54,54,0,0,1,232,102Z"/><path d="M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z"/></svg></span><span class="in-nombre">Kinesiología</span></div>
-      <div class="in-nodo" style="--x:-31.18;--y:-18;--d:1.42s"><span class="in-burbuja"><svg viewBox="0 0 256 256"><path class="in-suave" d="M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z"/><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></svg></span><span class="in-nombre">Evaluaciones</span></div>
-      <div class="in-marca-g">
-        <img class="in-logo" src="logo-sinapsis-claro.svg" alt="" width="120" height="120" decoding="async">
-        <p class="in-marca"><span style="--i:0">C</span><span style="--i:1">E</span><span style="--i:2">N</span><span style="--i:3">T</span><span style="--i:4">R</span><span style="--i:5">O</span> <span style="--i:7">S</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">A</span><span style="--i:11">P</span><span style="--i:12">S</span><span style="--i:13">I</span><span style="--i:14">S</span></p>
-        <p class="in-lema"><span>Conexiones</span> <span>que</span> <span>importan</span></p>
-        <p class="in-sub">Centro interdisciplinario · Berazategui</p>
-      </div>
+<div id="intro" aria-hidden="true">
+  <div class="in-fondo"></div>
+  <div class="in-caja">
+    <span class="m in-ceja"><span>Centro interdisciplinario<i class="in-sep"> · </i><br class="in-br">Berazategui</span></span>
+    <p class="m in-nombre"><span>Centro <em>Sinapsis</em></span></p>
+    <div class="in-linea"></div>
+    <div class="in-areas">
+      <span class="in-cont"><span class="in-num"><b style="--d:.95s">01</b><b style="--d:1.40s">02</b><b style="--d:1.85s">03</b><b style="--d:2.30s">04</b><b style="--d:2.75s">05</b><b style="--d:3.20s">06</b></span> / 06</span>
+      <p class="in-pila"><span style="--d:.95s">Psicología</span><span style="--d:1.40s">Psicopedagogía</span><span style="--d:1.85s">Fonoaudiología</span><span style="--d:2.30s">Terapia ocupacional</span><span style="--d:2.75s">Kinesiología</span><span style="--d:3.20s">Evaluaciones</span></p>
     </div>
-    <p class="in-programas"><span class="in-prog-t" style="--k:0">Programas</span><span style="--k:1">Estimulación Temprana</span><span style="--k:2">Estimulación Cognitiva</span><span style="--k:3">Alfabetización</span><span style="--k:4">Orientación Vocacional</span></p>
+    <p class="in-proposito"><span class="m"><span>Para que cada persona sea escuchada</span></span><span class="m"><span>y se sienta parte de un espacio.</span></span></p>
   </div>
-  <p class="in-saltar"><span class="in-tactil">Tocá para saltar</span><span class="in-mouse">Clic o cualquier tecla para saltar</span></p>
-  <div class="in-progreso"></div>
+  <p class="in-saltar"><span class="in-tactil">Tocá o deslizá para avanzar</span><span class="in-mouse">Scroll, clic o cualquier tecla para avanzar</span></p>
 </div>
 <script>
 (function () {
-  var el = document.getElementById("intro");
-  try {
-    var mm = window.matchMedia;
-    if ((mm && mm("(prefers-reduced-motion: reduce)").matches) ||
-        document.documentElement.classList.contains("modo-accesible") ||
-        /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent) || navigator.webdriver ||
-        location.hash || sessionStorage.getItem("sinapsis_intro") === "1") { el.remove(); return; }
-    sessionStorage.setItem("sinapsis_intro", "1");
-  } catch (e) { el.remove(); return; }
-  var DURA = 5300;
-  el.style.setProperty("--dur", DURA + "ms");
-  // polvo de luz: partículas que flotan de fondo (posiciones al azar)
-  var polvo = el.querySelector(".in-polvo"), n = innerWidth < 600 ? 14 : 26;
-  for (var i = 0; i < n; i++) {
-    var p = document.createElement("i"), r = Math.random;
-    p.style.cssText = "left:" + (r() * 100) + "%;top:" + (r() * 100) + "%;--s:" + (1 + r() * 2.5).toFixed(1) + "px;--o:" + (.25 + r() * .5).toFixed(2) +
-      ";--t:" + (2.4 + r() * 2).toFixed(1) + "s;--d:" + (-r() * 2).toFixed(1) + "s;--dx:" + ((r() - .5) * 60).toFixed(0) + "px;--dy:" + (-20 - r() * 60).toFixed(0) + "px";
-    polvo.appendChild(p);
-  }
-  el.hidden = false;
-  var html = document.documentElement, prev = html.style.overflow;
-  html.style.overflow = "hidden"; // que no se scrollee la página de fondo durante la animación
-  // en computadora, la red se desplaza apenas siguiendo el mouse (paralaje 2D: un giro 3D pixelaba las líneas del SVG)
-  var escena = el.querySelector(".in-escena");
-  function mover(e) {
-    escena.style.setProperty("--rx", ((e.clientX / innerWidth - .5) * -16).toFixed(1) + "px");
-    escena.style.setProperty("--ry", ((e.clientY / innerHeight - .5) * -12).toFixed(1) + "px");
-  }
-  if (mm && mm("(hover:hover) and (pointer:fine)").matches) el.addEventListener("mousemove", mover);
-  var listo = false;
-  function cerrar() {
+  var html = document.documentElement, el = document.getElementById("intro");
+  if (!html.classList.contains("intro-on")) { el.remove(); var c0 = document.getElementById("introCss"); if (c0) c0.remove(); return; }
+  var listo = false, acelerado = false;
+  function fin() {
     if (listo) return; listo = true;
-    // la pantalla se recoge hacia el logo del menú
-    var logo = document.querySelector("#nav .logo-symbol"), b = logo && logo.getBoundingClientRect();
-    var x = b && b.width ? b.left + b.width / 2 : innerWidth / 2, y = b && b.width ? b.top + b.height / 2 : innerHeight / 2;
-    var r = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
-    el.style.clipPath = "circle(" + r + "px at " + x + "px " + y + "px)";
-    void el.offsetWidth; // fija el punto de partida para que la transición corra
-    el.style.clipPath = "circle(0px at " + x + "px " + y + "px)";
-    el.classList.add("salir");
-    html.style.overflow = prev;
-    setTimeout(function () { el.remove(); var c = document.getElementById("introCss"); if (c) c.remove(); }, 950);
-    removeEventListener("keydown", cerrar);
+    html.classList.remove("intro-on");
+    el.remove(); var c = document.getElementById("introCss"); if (c) c.remove();
+    GESTOS.forEach(function (g) { removeEventListener(g, acelerar, true); });
   }
-  el.addEventListener("click", cerrar);
-  addEventListener("keydown", cerrar);
-  setTimeout(cerrar, DURA);
+  // cualquier gesto acelera todo hasta el final (no lo corta en seco)
+  function acelerar() {
+    if (acelerado || listo) return; acelerado = true;
+    el.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = 7; });
+  }
+  var GESTOS = ["wheel", "touchstart", "keydown", "pointerdown", "scroll"];
+  GESTOS.forEach(function (g) { addEventListener(g, acelerar, { capture: true, passive: true }); });
+  el.addEventListener("animationend", function (e) { if (e.target === el) fin(); });
+  setTimeout(fin, 7000); // por si el navegador no dispara animationend
   if (window.gtag) gtag("event", "intro_vista");
 })();
 </script>
@@ -1897,6 +1845,9 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   </div>
 </section>
 
+<!-- ═══ CINTA DE SERVICIOS (decorativa: las áreas están listadas en #servicios) ═══ -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista"><div class="cinta-grupo"><span>Psicología</span><i></i><span>Psicopedagogía</span><i></i><span>Fonoaudiología</span><i></i><span>Terapia ocupacional</span><i></i><span>Kinesiología</span><i></i><span>Evaluaciones</span><i></i><span>Estimulación temprana</span><i></i><span>Estimulación cognitiva</span><i></i><span>Alfabetización</span><i></i><span>Orientación vocacional</span><i></i></div></div></div>
+
 <!-- ═══ EMPATÍA ═══ -->
 <section id="empatia">
   <div class="empatia-inner">
@@ -1942,7 +1893,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 <section id="como-funciona">
   <div class="steps-glow"></div>
   <div style="max-width:1160px;margin:0 auto;text-align:center;">
-    <div class="section-tag rv from-bottom" style="justify-content:center;">Así empezamos a trabajar juntos</div>
+    <div class="section-tag rv from-bottom" style="justify-content:center;">Cómo empezar</div>
     <h2 class="section-title rv from-bottom d1">Tres pasos para <em>empezar</em></h2>
   </div>
   <div class="steps-grid rv">
@@ -2215,21 +2166,21 @@ footer { background: #050f17; padding: 72px 6% 34px; }
         ¿Atienden obras sociales y prepagas?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Podés consultar con cualquier obra social o prepaga por reintegro: abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra <a href="obras-sociales-prepagas.html">página de coberturas por discapacidad</a>.</p></div>
+      <div class="faq-a"><p>Sí, por reintegro: podés consultar con cualquier obra social o prepaga. Abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra <a href="obras-sociales-prepagas.html">página de coberturas por discapacidad</a>.</p></div>
     </div>
     <div class="faq-item rv from-bottom d3">
       <button class="faq-q">
         ¿Qué pasa si mi hijo/a tiene CUD?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo.</p></div>
+      <div class="faq-a"><p>Lo atendemos: trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo.</p></div>
     </div>
     <div class="faq-item rv from-bottom d1">
       <button class="faq-q">
         ¿Cómo sé qué profesional me corresponde?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Eso es exactamente lo que resolvemos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento.</p></div>
+      <div class="faq-a"><p>No hace falta que lo sepas de antemano: lo definimos juntos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento.</p></div>
     </div>
     <div class="faq-item rv from-bottom d2">
       <button class="faq-q">
@@ -2374,6 +2325,37 @@ footer { background: #050f17; padding: 72px 6% 34px; }
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Sin derivación previa</div>
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Turnos esta semana</div>
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Equipo interdisciplinario</div>
+  </div>
+</section>
+
+<!-- ═══ FICHA DEL CENTRO ═══
+     Datos concretos y verificables, iguales a los del JSON-LD, llms.txt y
+     llms-full.txt: si cambia uno, cambiar todos. -->
+<section id="ficha" aria-labelledby="ficha-titulo">
+  <div class="ficha-inner">
+    <div class="ficha-cab">
+      <div class="section-tag rv from-bottom">Ficha del centro</div>
+      <h2 class="section-title rv from-bottom d1" id="ficha-titulo">Centro Sinapsis, <em>en datos</em></h2>
+      <p class="section-body rv from-bottom d2">Lo esencial, en un solo lugar, para que puedas decidir con información clara.</p>
+    </div>
+    <ul class="ficha-cifras" aria-label="Centro Sinapsis en números">
+      <li><b><span data-contar="9">9</span></b><span>profesionales con matrícula publicada</span></li>
+      <li><b><span data-contar="6">6</span></b><span>áreas de atención en un mismo lugar</span></li>
+      <li><b><span data-contar="30">30</span></b><span>coberturas por discapacidad en el <a href="obras-sociales-prepagas.html">listado</a></span></li>
+      <li><b><span data-contar="2026">2026</span></b><span>año de apertura, en febrero</span></li>
+    </ul>
+    <dl class="ficha-datos">
+      <div><dt>Qué es</dt><dd>Centro interdisciplinario de salud: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones del desarrollo.</dd></div>
+      <div><dt>Para quién</dt><dd>Bebés, niños, adolescentes, adultos y adultos mayores.</dd></div>
+      <div><dt>Dónde</dt><dd>Calle 27 Nº3907 esq. 139, Berazategui, Buenos Aires. Recibe familias de Quilmes, Florencio Varela, Avellaneda y toda la Zona Sur.</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes de 9 a 20 · sábados de 9 a 13.</dd></div>
+      <div><dt>Modalidad</dt><dd>Principalmente presencial. Psicología también online, con Nicolás Bongiorno.</dd></div>
+      <div><dt>Coberturas</dt><dd>Con CUD, prestaciones por discapacidad según la cobertura. Sin CUD, cualquier obra social o prepaga por reintegro.</dd></div>
+      <div><dt>Derivación</dt><dd>No hace falta derivación médica para pedir la primera entrevista.</dd></div>
+      <div><dt>Confidencialidad</dt><dd>Lo que se habla en consulta está protegido por el secreto profesional.</dd></div>
+      <div><dt>Contacto</dt><dd>WhatsApp <a href="https://wa.me/5491168567160" target="_blank" rel="noopener">11 6856-7160</a> · <a href="mailto:sinapsisdatos@gmail.com">sinapsisdatos@gmail.com</a>. La primera entrevista se coordina por WhatsApp.</dd></div>
+    </dl>
+    <p class="ficha-aviso" role="note"><strong>No es un servicio de urgencias.</strong> Ante una emergencia, acudí a la guardia del hospital más cercano.</p>
   </div>
 </section>
 
@@ -2580,7 +2562,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
       <div class="map-overlay">
         <strong>Cómo llegar</strong>
         Calle 27 Nº3907 esq. 139<br>Berazategui, Buenos Aires<br>
-        <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:700;color:#7ed6e4;text-decoration:underline;">Abrir en Google Maps →</a>
+        <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener" style="display:inline-block;margin-top:0;padding:12px 0;font-weight:700;color:#7ed6e4;text-decoration:underline;">Abrir en Google Maps →</a>
       </div>
     </div>
   </div>
@@ -2925,6 +2907,7 @@ document.querySelectorAll('.btn-google').forEach((a) => {
 </script>
   <script src="js/accesibilidad.js" defer></script>
   <script src="js/turno-wa.js" defer></script>
+  <script src="js/inicio-movimiento.js" defer></script>
   <script src="js/consulta.js" defer></script>
   <script src="js/analytics-eventos.js" defer></script>
   <script src="js/sw-registro.js" defer></script>
