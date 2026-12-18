@@ -38,8 +38,26 @@
     return "https://wa.me/" + TEL + "?text=" + encodeURIComponent(texto);
   }
 
-  function evento(ubicacion) {
-    if (window.gtag) window.gtag("event", "generate_lead", { ubicacion: ubicacion, metodo: "whatsapp" });
+  // Zona del barrio que escribió la familia, para Analytics. Solo se envía
+  // la zona (berazategui, quilmes, florencio-varela, almirante-brown, otra),
+  // nunca el texto escrito. Misma lista en js/consulta.js y js/turno-wa.js.
+  function zonaDe(texto) {
+    var t = (texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    if (!t) return "sin-dato";
+    var Z = [
+      ["florencio-varela", /varela|bosques|zeballos|allan|vatteone|la capilla|gobernador costa/],
+      ["berazategui", /beraz|ranelagh|platanos|hudson|gutierrez|sourigues|villa espana|el pato|pereyra|villa mitre/],
+      ["quilmes", /quilmes|bernal|ezpeleta|don bosco|solano|la florida/],
+      ["almirante-brown", /almirante brown|adrogue|burzaco|longchamps|glew|claypole|calzada|marmol/]
+    ];
+    for (var i = 0; i < Z.length; i++) if (Z[i][1].test(t)) return Z[i][0];
+    return "otra";
+  }
+
+  function evento(ubicacion, zona) {
+    var params = { ubicacion: ubicacion, metodo: "whatsapp" };
+    if (zona) params.zona = zona;
+    if (window.gtag) window.gtag("event", "generate_lead", params);
   }
 
   function el(tag, attrs, html) {
@@ -110,7 +128,7 @@
       if (cud.value) partes.push("CUD: " + cud.value + ".");
       if (obra.value.trim()) partes.push("Obra social / prepaga: " + obra.value.trim() + ".");
       if (barrio.value.trim()) partes.push("Barrio / localidad: " + barrio.value.trim() + ".");
-      evento("formulario-consulta");
+      evento("formulario-consulta", zonaDe(barrio.value));
       var url = waUrl(partes.join("\n"));
       var w = window.open(url, "_blank", "noopener");
       if (!w) window.location.href = url;

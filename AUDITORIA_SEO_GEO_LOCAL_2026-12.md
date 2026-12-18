@@ -349,6 +349,15 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 | Guía de recursos públicos | `recursos-discapacidad-berazategui.html`: derechos del CUD, trámite en el Centro Municipal de Salud Dr. J. Sábatto, Hospital Evita Pueblo y Centro de Rehabilitación de Florencio Varela, con fuentes oficiales citadas. Enlazada desde guías, CUD y discapacidad |
 | Perfiles externos | `google-perfil/TEXTOS_PERFILES_EXTERNOS.md`: Doctoralia (centro y profesionales), nota de prensa para medios de Berazategui y Varela, bios de Instagram y Facebook, todo con los mismos datos y enlaces con UTM |
 
+**Cuarta tanda (medición y contenidos):**
+
+| Mejora | Qué se hizo |
+|---|---|
+| Zona de cada consulta en Analytics | El formulario y el asistente de turno envían a GA4 un parámetro `zona` (berazategui, quilmes, florencio-varela, almirante-brown, otra o sin-dato) en el evento `generate_lead`, a partir del barrio escrito. Nunca se envía el texto. La política de privacidad lo explica. **Falta en GA4:** crear la dimensión personalizada "zona" (Administrar → Definiciones personalizadas → parámetro de evento `zona`) para verla en los informes |
+| Guías para adultos y adolescentes | `ansiedad-ataques-de-panico-adultos.html`, `depresion-adultos.html` y `salud-mental-adolescentes.html`, con fuentes de MedlinePlus y la OMS y líneas de ayuda verificadas en el sitio del Centro de Asistencia al Suicida (135, (011) 5275-1135, 0800 345 1435). Enlazadas desde guías (con el filtro "Adolescentes"), psicología, primera consulta, TDAH en adultos, ansiedad en niños y orientación vocacional |
+| Imagen para compartir | Imágenes nuevas para las 3 guías; las 4 fichas imprimibles muestran la imagen de su guía al compartirse |
+| Carga de Analytics | Los generadores de páginas, fichas y talleres usan la misma carga diferida que el resto del sitio |
+
 Lo demás requiere cuentas, datos o decisiones del centro: ficha de Google, Doctoralia, Bing Places, Search Console, redirección www en Vercel, reseñas y menciones externas.
 
 
