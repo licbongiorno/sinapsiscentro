@@ -340,6 +340,15 @@ Los motores de respuesta recomiendan entidades confirmadas por varias fuentes in
 | Sitemap | Fechas `lastmod` actualizadas: 0 avisos del validador |
 | Autoría y transporte | Quedaron como preguntas #67 a #69 en `DATOS_PENDIENTES_CENTRO_SINAPSIS.md` |
 
+**Tercera tanda (GEO y autoridad):**
+
+| Mejora | Qué se hizo |
+|---|---|
+| Aviso a Bing (IndexNow) | Enviadas las 65 URLs publicadas el 18/12/2026, después del merge del PR #43. Respuesta 200 (aviso recibido, no indexación garantizada) |
+| Página de datos clave | `centro-sinapsis-berazategui.html`: qué es el centro, dónde está, servicios, coberturas, qué no hace y que no es el Instituto Sinapsis de Rosario. Enlazada desde el pie de 55 páginas, "Nuestra historia", "Equipo", `llms.txt` y sitemap |
+| Guía de recursos públicos | `recursos-discapacidad-berazategui.html`: derechos del CUD, trámite en el Centro Municipal de Salud Dr. J. Sábatto, Hospital Evita Pueblo y Centro de Rehabilitación de Florencio Varela, con fuentes oficiales citadas. Enlazada desde guías, CUD y discapacidad |
+| Perfiles externos | `google-perfil/TEXTOS_PERFILES_EXTERNOS.md`: Doctoralia (centro y profesionales), nota de prensa para medios de Berazategui y Varela, bios de Instagram y Facebook, todo con los mismos datos y enlaces con UTM |
+
 Lo demás requiere cuentas, datos o decisiones del centro: ficha de Google, Doctoralia, Bing Places, Search Console, redirección www en Vercel, reseñas y menciones externas.
 
 

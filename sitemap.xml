@@ -488,4 +488,16 @@
     <image:image><image:loc>https://sinapsiscentro.com.ar/img/og/estimulacion-cognitiva-en-casa-adultos-mayores.jpg</image:loc></image:image>
     <image:image><image:loc>https://sinapsiscentro.com.ar/img/ilustraciones/estimulacion-casa.svg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://sinapsiscentro.com.ar/centro-sinapsis-berazategui.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sinapsiscentro.com.ar/recursos-discapacidad-berazategui.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
