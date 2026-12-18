@@ -104,12 +104,19 @@
       " .bi-turno small{display:block;font-size:.68rem;font-weight:700;opacity:.8;margin-top:2px}",
       " body.con-barra{padding-bottom:calc(70px + env(safe-area-inset-bottom))}",
       " body.con-barra .fab{display:none!important}",
-      " body.con-barra #btnAccesibilidad{bottom:calc(82px + env(safe-area-inset-bottom))!important}",
+      " body.con-barra #btnAccesibilidad{display:none!important}",
+      " .bi-acc{border:0;background:none;font-family:inherit;cursor:pointer}",
+      " .bi-acc[aria-pressed=true]{color:#1a7a8a;background:#eaf6f8}",
       " body.con-barra .fab-recursos{bottom:calc(140px + env(safe-area-inset-bottom))!important}",
       " body.con-barra .go-top{bottom:calc(82px + env(safe-area-inset-bottom))!important}",
       " body.menu-open .bi-barra,body.tw-abierto .bi-barra,.bi-barra.bi-oculta{transform:translateY(110%)}",
       "}",
-      "@media (max-width:360px){.bi-turno{padding:0 12px}.bi-item{font-size:.68rem}}",
+      /* con el ítem Accesible son cinco: en pantallas angostas "Turno" va sin
+         el renglón "por WhatsApp" (el ícono ya lo dice) para que los rótulos no se pisen */
+      "@media (max-width:440px){.bi-barra{gap:2px;padding-left:6px;padding-right:6px}.bi-turno{padding:0 14px 0 12px;gap:7px;margin-left:2px}.bi-turno small{display:none}",
+      " .bi-item span{max-width:100%;overflow:hidden;white-space:nowrap}}",
+      "@media (max-width:360px){.bi-turno{padding:0 10px}.bi-item{font-size:.66rem}}",
+      ".modo-accesible .bi-item{font-size:12px!important}",
       /* Asistente */
       ".tw-fondo{position:fixed;inset:0;z-index:100000;background:rgba(8,32,46,.45);animation:twFade .2s ease both}",
       ".tw{position:fixed;z-index:100001;right:20px;bottom:20px;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);display:flex;flex-direction:column;",
@@ -392,6 +399,7 @@
   var ICONOS = {
     servicios: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>',
     recursos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 7.8 4.5 4 4.6v13.6c3.8-.1 6.3.4 8 1.9 1.7-1.5 4.2-2 8-1.9V4.6c-3.8-.1-6.3.4-8 1.9z"/><path d="M12 6.5v13.6"/></svg>',
+    accesible: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="7.4" r="1.3"/><path d="M7.5 10.2c3 .7 6 .7 9 0M12 10.8v3.4M12 14.2l-2.3 4M12 14.2l2.3 4"/></svg>',
     nosotros: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.8" cy="9" r="2.6"/><path d="M15.6 14.3c2.6-.2 4.4 1.4 4.9 4.6"/></svg>'
   };
   var RECURSOS = /^(guias|juegos|juego|ejercicios|ejercicio|sonidos|mindfulness|creatividad|infantil|ficha-|uso-de-recursos|buscar)/;
@@ -411,11 +419,31 @@
       item(base + "#servicios", "servicios", "Servicios", false) +
       item(base + "#recursos", "recursos", "Recursos", RECURSOS.test(PAGINA)) +
       item("nuestra-historia.html", "nosotros", "Nosotros", /^(nuestra-historia|equipo-profesional)/.test(PAGINA)) +
+      '<button type="button" class="bi-item bi-acc">' + ICONOS.accesible + "<span>Accesible</span></button>" +
       '<button type="button" class="bi-turno" data-turno="barra-inferior" aria-haspopup="dialog" aria-expanded="false">' + WA_SVG + "<span>Turno<small>por WhatsApp</small></span></button>";
     nav.querySelector(".bi-turno").addEventListener("click", function () { abrir(this); });
+    accesibleEnBarra(nav.querySelector(".bi-acc"));
     document.body.appendChild(nav);
     document.body.classList.add("con-barra");
     ocultarEnContacto(nav);
+  }
+
+  /* Modo accesible desde la barra: en celular el botón flotante (♿) se oculta
+     para no tapar texto y su función pasa a este ítem. Delega en el botón
+     de js/accesibilidad.js, que guarda la preferencia. */
+  function accesibleEnBarra(b) {
+    var html = document.documentElement;
+    function estado() {
+      var on = html.classList.contains("modo-accesible");
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", on ? "Desactivar modo accesible" : "Activar modo accesible (texto más grande, más contraste, menos movimiento)");
+    }
+    b.addEventListener("click", function () {
+      var f = document.getElementById("btnAccesibilidad");
+      if (f) f.click(); else html.classList.toggle("modo-accesible");
+    });
+    new MutationObserver(estado).observe(html, { attributes: true, attributeFilter: ["class"] });
+    estado();
   }
 
   /* La barra se esconde mientras se ven el pie o las secciones de contacto
