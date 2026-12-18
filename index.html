@@ -1281,6 +1281,36 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 @media (max-width: 768px) { .go-top { display: none; } }
 .go-top svg { stroke: white; fill: none; width: 18px; height: 18px; stroke-width:2.5; }
 
+/* ═══ FICHA DEL CENTRO ═══ */
+#ficha { background: var(--bg); padding: 100px 6%; }
+.ficha-inner { max-width: 1160px; margin: 0 auto; }
+.ficha-cab .section-body { margin-top: 12px; max-width: 52ch; }
+.ficha-cifras { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid rgba(14,77,92,.14); border-bottom: 1px solid rgba(14,77,92,.14); }
+.ficha-cifras li { padding: 26px 20px; display: grid; gap: 6px; align-content: start; }
+.ficha-cifras li + li { border-left: 1px solid rgba(14,77,92,.14); }
+.ficha-cifras b { font: 500 clamp(2.4rem, 5vw, 3.4rem)/1 'Playfair Display', serif; color: var(--navy); font-variant-numeric: tabular-nums; }
+.ficha-cifras li > span { color: var(--text-mid); font-size: .92rem; line-height: 1.45; }
+.ficha-cifras a { color: var(--teal-texto); }
+.ficha-datos { margin: 36px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 32px; }
+.ficha-datos > div { padding: 16px 0; border-bottom: 1px solid rgba(14,77,92,.1); }
+.ficha-datos dt { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-texto); margin-bottom: 6px; }
+.ficha-datos dd { margin: 0; color: var(--text); font-size: .95rem; line-height: 1.6; }
+.ficha-datos a { color: var(--teal-texto); font-weight: 700; display: inline-block; padding: 10px 0; margin: -10px 0; }
+.ficha-aviso { margin: 28px 0 0; padding: 14px 18px; border-left: 3px solid var(--warm); background: var(--warm-lt); color: var(--text); border-radius: 0 12px 12px 0; font-size: .92rem; line-height: 1.55; }
+@media (max-width: 900px) {
+  .ficha-cifras { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ficha-cifras li:nth-child(3) { border-left: 0; }
+  .ficha-cifras li:nth-child(n+3) { border-top: 1px solid rgba(14,77,92,.14); }
+  .ficha-datos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  #ficha { padding: 64px 5%; }
+  .ficha-cifras { margin-top: 28px; }
+  .ficha-cifras li { padding: 18px 12px; }
+  .ficha-datos { grid-template-columns: 1fr; margin-top: 20px; }
+  .ficha-datos > div { padding: 12px 0; }
+}
+
 /* ═══════════════════════════════════
    CREDENCIALES / CONFIANZA
 ═══════════════════════════════════ */
@@ -1795,7 +1825,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 <section id="como-funciona">
   <div class="steps-glow"></div>
   <div style="max-width:1160px;margin:0 auto;text-align:center;">
-    <div class="section-tag rv from-bottom" style="justify-content:center;">Así empezamos a trabajar juntos</div>
+    <div class="section-tag rv from-bottom" style="justify-content:center;">Cómo empezar</div>
     <h2 class="section-title rv from-bottom d1">Tres pasos para <em>empezar</em></h2>
   </div>
   <div class="steps-grid rv">
@@ -2227,6 +2257,37 @@ footer { background: #050f17; padding: 72px 6% 34px; }
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Sin derivación previa</div>
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Turnos esta semana</div>
     <div class="promise-item"><span class="pi-check"><svg viewBox="0 0 448 512" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false" style="vertical-align:-0.125em"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>Equipo interdisciplinario</div>
+  </div>
+</section>
+
+<!-- ═══ FICHA DEL CENTRO ═══
+     Datos concretos y verificables, iguales a los del JSON-LD, llms.txt y
+     llms-full.txt: si cambia uno, cambiar todos. -->
+<section id="ficha" aria-labelledby="ficha-titulo">
+  <div class="ficha-inner">
+    <div class="ficha-cab">
+      <div class="section-tag rv from-bottom">Ficha del centro</div>
+      <h2 class="section-title rv from-bottom d1" id="ficha-titulo">Centro Sinapsis, <em>en datos</em></h2>
+      <p class="section-body rv from-bottom d2">Lo esencial, en un solo lugar, para que puedas decidir con información clara.</p>
+    </div>
+    <ul class="ficha-cifras" aria-label="Centro Sinapsis en números">
+      <li><b><span data-contar="9">9</span></b><span>profesionales con matrícula publicada</span></li>
+      <li><b><span data-contar="6">6</span></b><span>áreas de atención en un mismo lugar</span></li>
+      <li><b><span data-contar="30">30</span></b><span>coberturas por discapacidad en el <a href="obras-sociales-prepagas.html">listado</a></span></li>
+      <li><b><span data-contar="2026">2026</span></b><span>año de apertura, en febrero</span></li>
+    </ul>
+    <dl class="ficha-datos">
+      <div><dt>Qué es</dt><dd>Centro interdisciplinario de salud: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones del desarrollo.</dd></div>
+      <div><dt>Para quién</dt><dd>Bebés, niños, adolescentes, adultos y adultos mayores.</dd></div>
+      <div><dt>Dónde</dt><dd>Calle 27 Nº3907 esq. 139, Berazategui, Buenos Aires. Recibe familias de Quilmes, Florencio Varela, Avellaneda y toda la Zona Sur.</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes de 9 a 20 · sábados de 9 a 13.</dd></div>
+      <div><dt>Modalidad</dt><dd>Principalmente presencial. Psicología también online, con Nicolás Bongiorno.</dd></div>
+      <div><dt>Coberturas</dt><dd>Con CUD, prestaciones por discapacidad según la cobertura. Sin CUD, cualquier obra social o prepaga por reintegro.</dd></div>
+      <div><dt>Derivación</dt><dd>No hace falta derivación médica para pedir la primera entrevista.</dd></div>
+      <div><dt>Confidencialidad</dt><dd>Lo que se habla en consulta está protegido por el secreto profesional.</dd></div>
+      <div><dt>Contacto</dt><dd>WhatsApp <a href="https://wa.me/5491168567160" target="_blank" rel="noopener">11 6856-7160</a> · <a href="mailto:sinapsisdatos@gmail.com">sinapsisdatos@gmail.com</a>. La primera entrevista se coordina por WhatsApp.</dd></div>
+    </dl>
+    <p class="ficha-aviso" role="note"><strong>No es un servicio de urgencias.</strong> Ante una emergencia, acudí a la guardia del hospital más cercano.</p>
   </div>
 </section>
 

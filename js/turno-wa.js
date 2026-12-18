@@ -107,7 +107,7 @@
       " body.con-barra #btnAccesibilidad{bottom:calc(82px + env(safe-area-inset-bottom))!important}",
       " body.con-barra .fab-recursos{bottom:calc(140px + env(safe-area-inset-bottom))!important}",
       " body.con-barra .go-top{bottom:calc(82px + env(safe-area-inset-bottom))!important}",
-      " body.menu-open .bi-barra,body.tw-abierto .bi-barra{transform:translateY(110%)}",
+      " body.menu-open .bi-barra,body.tw-abierto .bi-barra,.bi-barra.bi-oculta{transform:translateY(110%)}",
       "}",
       "@media (max-width:360px){.bi-turno{padding:0 12px}.bi-item{font-size:.68rem}}",
       /* Asistente */
@@ -415,6 +415,22 @@
     nav.querySelector(".bi-turno").addEventListener("click", function () { abrir(this); });
     document.body.appendChild(nav);
     document.body.classList.add("con-barra");
+    ocultarEnContacto(nav);
+  }
+
+  /* La barra se esconde mientras se ven el pie o las secciones de contacto
+     (ahí ya están WhatsApp, teléfono y mail): no repite ni tapa. El body
+     conserva su padding inferior, así que el texto nunca queda debajo. */
+  function ocultarEnContacto(nav) {
+    if (!("IntersectionObserver" in window)) return;
+    var zonas = document.querySelectorAll("footer, #info, #cta-final, .svc-cta-final, [data-oculta-barra]");
+    if (!zonas.length) return;
+    var visibles = new Set();
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) visibles.add(e.target); else visibles.delete(e.target); });
+      nav.classList.toggle("bi-oculta", visibles.size > 0);
+    }, { rootMargin: "0px 0px -15% 0px" });
+    zonas.forEach(function (z) { obs.observe(z); });
   }
 
   /* Botón flotante y cualquier [data-turno]: abren el asistente.
