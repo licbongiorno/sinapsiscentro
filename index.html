@@ -386,7 +386,7 @@ nav.solid {
 }
 
 .nav-burger {
-  display: none; width: 42px; height: 42px; border: none; background: rgba(126,214,228,0.1);
+  display: none; width: 44px; height: 44px; border: none; background: rgba(126,214,228,0.1);
   border-radius: 10px; cursor: pointer; flex-shrink: 0;
   align-items: center; justify-content: center; gap: 4px; flex-direction: column; order: 1;
   transition: transform 0.15s;
@@ -531,7 +531,7 @@ nav.solid {
 .btn-hero-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); color: white; }
 
 .hero-recursos-link {
-  display: block; text-align: center; margin-top: 22px;
+  display: block; text-align: center; margin-top: 10px; padding: 14px 0;
   color: var(--teal-soft); text-decoration: none; font-size: 0.88rem; font-weight: 600;
   letter-spacing: 0.02em; opacity: 0.85; transition: opacity 0.2s, color 0.2s;
   animation: fadeUp 1s 0.5s var(--easing) both;
@@ -609,7 +609,7 @@ nav.solid {
 .scroll-wheel {
   width: 3px; height: 8px; background: rgba(255,255,255,0.6);
   border-radius: 2px; position:absolute; top:7px; left:50%;
-  animation: wheel 2s infinite;
+  animation: wheel 2s 4; /* unas vueltas y se detiene: nada infinito que distraiga */
 }
 @keyframes wheel { 0%{opacity:1;transform:translateX(-50%) translateY(0);} 80%{opacity:0;transform:translateX(-50%) translateY(13px);} 100%{opacity:0;transform:translateX(-50%) translateY(0);} }
 .hero-scroll-hint p {
@@ -852,7 +852,7 @@ body.menu-open #btnAccesibilidad { opacity: 0; pointer-events: none; }
   display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap;
 }
 .tab-btn {
-  padding: 10px 24px; border-radius: 50px; border: none; cursor: pointer;
+  min-height: 44px; padding: 10px 24px; border-radius: 50px; border: none; cursor: pointer;
   font-family: 'Nunito', sans-serif; font-size: 0.88rem; font-weight: 600;
   letter-spacing: 0.04em; transition: background 0.25s var(--easing), color 0.25s var(--easing), border-color 0.25s var(--easing), box-shadow 0.25s var(--easing), transform 0.15s;
   background: white; color: var(--text-soft);
@@ -1353,7 +1353,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
 .matriculas h3 { font-family: 'Playfair Display', serif; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.25; color: #fff; margin: 0 0 12px; text-wrap: balance; }
 .matriculas-texto > p { color: rgba(255,255,255,0.72); font-size: 0.95rem; line-height: 1.7; margin: 0; }
 .verificar { margin-top: 18px; border-top: 1px solid rgba(126,214,228,0.18); padding-top: 14px; }
-.verificar summary { cursor: pointer; color: var(--teal-soft); font-weight: 700; font-size: 0.92rem; list-style: none; display: flex; align-items: center; gap: 8px; }
+.verificar summary { min-height: 44px; cursor: pointer; color: var(--teal-soft); font-weight: 700; font-size: 0.92rem; list-style: none; display: flex; align-items: center; gap: 8px; }
 .verificar summary::-webkit-details-marker { display: none; }
 .verificar summary::after { content: '+'; font-size: 1.2rem; line-height: 1; transition: transform 0.3s var(--easing); }
 .verificar[open] summary::after { transform: rotate(45deg); }
@@ -1603,6 +1603,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
   <link rel="stylesheet" href="css/talleres.css">
   <link rel="stylesheet" href="css/accesibilidad.css">
   <link rel="stylesheet" href="css/movimiento.css">
+  <link rel="stylesheet" href="css/inicio-movimiento.css">
 </head>
 <body>
 <!-- ═══ ANIMACIÓN DE INICIO (~5,5 s) ═══
@@ -1779,6 +1780,9 @@ footer { background: #050f17; padding: 72px 6% 34px; }
     <p>Deslizá</p>
   </div>
 </section>
+
+<!-- ═══ CINTA DE SERVICIOS (decorativa: las áreas están listadas en #servicios) ═══ -->
+<div class="cinta" aria-hidden="true"><div class="cinta-pista"><div class="cinta-grupo"><span>Psicología</span><i></i><span>Psicopedagogía</span><i></i><span>Fonoaudiología</span><i></i><span>Terapia ocupacional</span><i></i><span>Kinesiología</span><i></i><span>Evaluaciones</span><i></i><span>Estimulación temprana</span><i></i><span>Estimulación cognitiva</span><i></i><span>Alfabetización</span><i></i><span>Orientación vocacional</span><i></i></div></div></div>
 
 <!-- ═══ EMPATÍA ═══ -->
 <section id="empatia">
@@ -2494,7 +2498,7 @@ footer { background: #050f17; padding: 72px 6% 34px; }
       <div class="map-overlay">
         <strong>Cómo llegar</strong>
         Calle 27 Nº3907 esq. 139<br>Berazategui, Buenos Aires<br>
-        <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:700;color:#7ed6e4;text-decoration:underline;">Abrir en Google Maps →</a>
+        <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener" style="display:inline-block;margin-top:0;padding:12px 0;font-weight:700;color:#7ed6e4;text-decoration:underline;">Abrir en Google Maps →</a>
       </div>
     </div>
   </div>
@@ -2839,6 +2843,7 @@ document.querySelectorAll('.btn-google').forEach((a) => {
 </script>
   <script src="js/accesibilidad.js" defer></script>
   <script src="js/turno-wa.js" defer></script>
+  <script src="js/inicio-movimiento.js" defer></script>
   <script src="js/consulta.js" defer></script>
   <script src="js/analytics-eventos.js" defer></script>
   <script src="js/sw-registro.js" defer></script>
