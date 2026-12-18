@@ -164,7 +164,7 @@
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
   // se carga después del evento load para no competir con el contenido (mejor LCP/TBT)
   var cargar = function () { document.head.appendChild(s); };
-  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () { setTimeout(cargar, 1200); });
+  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(cargar, { timeout: 3000 }); }, 1200); });
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,8 +294,8 @@
 </main>
 
 <footer class="svc-footer">
-  <p class="svc-footer-contacto"><a href="tel:+5491168567160">11 6856-7160</a> · <a href="mailto:sinapsisdatos@gmail.com">sinapsisdatos@gmail.com</a> · <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener">Calle 27 Nº3907 esq. 139, Berazategui (cómo llegar)</a> · Lun a Vie 9 a 20 hs, Sáb 9 a 13 hs</p>
-  <p class="svc-footer-links"><a href="autismo-tea-berazategui.html">Autismo / TEA</a> · <a href="centro-discapacidad-zona-sur.html">Discapacidad y CUD</a> · <a href="senales-autismo-ninos.html">Señales de autismo</a> · <a href="tdah-berazategui.html">TDAH</a> · <a href="retraso-lenguaje-ninos.html">Retraso del lenguaje</a> · <a href="centro-terapeutico-zona-sur.html">Zona Sur</a> · <a href="talleres.html">Talleres</a> · <a href="guias.html">Guías para familias</a></p>
+  <p class="svc-footer-contacto"><a href="tel:+5491168567160">11 6856-7160</a> · <a href="mailto:sinapsisdatos@gmail.com">sinapsisdatos@gmail.com</a> · <a href="https://maps.google.com/?cid=5930275738289020809" target="_blank" rel="noopener">Calle 27 Nº3907 esq. 139, Berazategui (B1884), Provincia de Buenos Aires · cómo llegar</a> · Lun a Vie 9 a 20 hs, Sáb 9 a 13 hs</p>
+  <p class="svc-footer-links"><a href="/">Centro interdisciplinario en Berazategui</a> · <a href="autismo-tea-berazategui.html">Autismo / TEA</a> · <a href="centro-discapacidad-zona-sur.html">Discapacidad y CUD</a> · <a href="senales-autismo-ninos.html">Señales de autismo</a> · <a href="tdah-berazategui.html">TDAH</a> · <a href="retraso-lenguaje-ninos.html">Retraso del lenguaje</a> · <a href="centro-terapeutico-zona-sur.html#como-llegar">Cómo llegar desde Zona Sur</a> · <a href="talleres.html">Talleres</a> · <a href="guias.html">Guías para familias</a></p>
   <p>© <span id="footYear">2026</span> Centro Sinapsis — Conexiones que importan · Berazategui, Quilmes y Zona Sur, Bs As. · <a href="/">Volver al inicio</a> · <a href="equipo-profesional.html">Equipo</a> · <a href="nuestra-historia.html">Nuestra historia</a> · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
 <!-- Crédito de diseño web: Lic. Nicolás Bongiorno -->
 <div class="nb-credit-wrap">
