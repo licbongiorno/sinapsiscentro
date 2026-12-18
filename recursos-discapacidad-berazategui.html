@@ -164,7 +164,7 @@
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
   // se carga después del evento load para no competir con el contenido (mejor LCP/TBT)
   var cargar = function () { document.head.appendChild(s); };
-  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () { setTimeout(cargar, 1200); });
+  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () { setTimeout(function () { (window.requestIdleCallback || setTimeout)(cargar, { timeout: 3000 }); }, 1200); });
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

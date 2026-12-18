@@ -75,6 +75,21 @@
   function unirO(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " o " + xs[xs.length - 1]; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function waUrl(texto) { return "https://wa.me/" + TEL + "?text=" + encodeURIComponent(texto); }
+  // Zona del barrio que escribió la familia, para Analytics. Solo se envía
+  // la zona (berazategui, quilmes, florencio-varela, almirante-brown, otra),
+  // nunca el texto escrito. Misma lista en js/consulta.js y js/turno-wa.js.
+  function zonaDe(texto) {
+    var t = (texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    if (!t) return "sin-dato";
+    var Z = [
+      ["florencio-varela", /varela|bosques|zeballos|allan|vatteone|la capilla|gobernador costa/],
+      ["berazategui", /beraz|ranelagh|platanos|hudson|gutierrez|sourigues|villa espana|el pato|pereyra|villa mitre/],
+      ["quilmes", /quilmes|bernal|ezpeleta|don bosco|solano|la florida/],
+      ["almirante-brown", /almirante brown|adrogue|burzaco|longchamps|glew|claypole|calzada|marmol/]
+    ];
+    for (var i = 0; i < Z.length; i++) if (Z[i][1].test(t)) return Z[i][0];
+    return "otra";
+  }
 
   /* ── Estilos ─────────────────────────────────────────────────────── */
   function estilos() {
@@ -280,7 +295,7 @@
         var txt = paso >= 2 && !(paso === 2 ? st.dias.length : st.horas.length) ? "Saltar este paso" : "Siguiente";
         html += "<button type='button' class='tw-btn tw-sig'" + (listo ? "" : " disabled style='opacity:.45;cursor:default'") + ">" + txt + " →</button>";
       } else {
-        html += "<a class='tw-btn tw-enviar' target='_blank' rel='noopener' data-ubicacion='" + esc(ubicacion) + "'" + (st.area ? " data-especialidad='" + esc(st.area) + "'" : "") + " href='" + esc(waUrl(textoMensaje(st))) + "'>" + WA_SVG + "Enviar por WhatsApp</a>";
+        html += "<a class='tw-btn tw-enviar' target='_blank' rel='noopener' data-ubicacion='" + esc(ubicacion) + "'" + (st.area ? " data-especialidad='" + esc(st.area) + "'" : "") + " data-zona='" + zonaDe(st.barrio) + "' href='" + esc(waUrl(textoMensaje(st))) + "'>" + WA_SVG + "Enviar por WhatsApp</a>";
       }
       pie.innerHTML = html;
     }
@@ -345,7 +360,7 @@
       cambio = c === "obra" ? "obra" : "hola";
       vistaPrevia();
       var env = pie.querySelector(".tw-enviar");
-      if (env) env.href = waUrl(textoMensaje(st));
+      if (env) { env.href = waUrl(textoMensaje(st)); env.setAttribute("data-zona", zonaDe(st.barrio)); }
     });
     cuerpo.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); var env = pie.querySelector(".tw-enviar"); if (env) env.focus(); }

@@ -78,6 +78,17 @@ def ficha_html(f):
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta name="theme-color" content="#08202e">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Centro Sinapsis">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Ficha para imprimir: {titulo}">
+<meta property="og:description" content="Versión imprimible de la guía «{guia_titulo}» de Centro Sinapsis, Berazategui.">
+<meta property="og:url" content="{BASE}{f["slug"]}">
+<meta property="og:image" content="{BASE}img/og/{f["guia"][:-5]}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}img/og/{f["guia"][:-5]}.jpg">
 <!-- Google Analytics 4 -->
 <script>
 (function () {{
@@ -90,7 +101,7 @@ def ficha_html(f):
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
   var cargar = function () {{ document.head.appendChild(s); }};
-  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () {{ setTimeout(cargar, 1200); }});
+  if (document.readyState === "complete") cargar(); else window.addEventListener("load", function () {{ setTimeout(function () {{ (window.requestIdleCallback || setTimeout)(cargar, {{ timeout: 3000 }}); }}, 1200); }});
 }})();
 </script>
 <link rel="stylesheet" href="css/ficha.css">

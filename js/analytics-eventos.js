@@ -6,7 +6,9 @@
  * todas las páginas que lo cargan: WhatsApp, email, teléfono, mapa/
  * dirección e Instagram. No envía datos de salud ni contenido de
  * los mensajes, sólo qué botón se tocó, en qué sección y —si la
- * persona lo eligió en el selector— el área de servicio.
+ * persona lo eligió en el selector— el área de servicio y, si escribió
+ * su barrio en el asistente de turno, la zona (berazategui, quilmes,
+ * florencio-varela, almirante-brown u otra), nunca el texto escrito.
  *
  * Usa delegación (un solo listener en document) para medir también
  * los enlaces que se crean después de cargar la página (botón
@@ -38,6 +40,8 @@
     const params = { ubicacion: ubicacionDe(a) };
     const area = a.getAttribute("data-especialidad");
     if (area) params.especialidad = area;
+    const zona = a.getAttribute("data-zona"); // solo el asistente de turno la pone
+    if (zona) params.zona = zona;
     gtag("event", evento, params);
     if (lead) gtag("event", "generate_lead", { ...params, metodo: evento.replace("click_", "") });
   });
