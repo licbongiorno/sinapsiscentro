@@ -183,6 +183,23 @@ for pagina in PAGINAS_INDEXABLES:
 
 print("Enlaces internos verificados (archivos locales referenciados por href)")
 
+# ── 4b. SEO local y GEO: meta geo, enlaces a llms y rastreadores de IA ──
+for _f in PAGINAS_INDEXABLES:
+    _s = open(_f, encoding="utf-8").read()
+    if 'rel="canonical"' not in _s or "noindex" in _s:
+        continue
+    if 'name="geo.region"' not in _s or "llms-full.txt" not in _s:
+        err(f"{_f}: falta la meta geo o el enlace a /llms.txt y /llms-full.txt (correr scripts/seo_geo.py)")
+for _arch in ("llms.txt", "llms-full.txt"):
+    if not os.path.exists(_arch):
+        err(f"falta /{_arch} (llms-full.txt se arma con scripts/generar_llms_full.py)")
+_robots = open("robots.txt", encoding="utf-8").read()
+for _bot in ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot",
+             "Perplexity-User", "Google-Extended", "Applebot-Extended"):
+    if f"User-agent: {_bot}" not in _robots:
+        err(f"robots.txt: falta permitir de forma explícita a {_bot}")
+print("SEO local y GEO: meta geo, llms.txt/llms-full.txt y rastreadores de IA revisados")
+
 # ── 5. Frescura del sitemap: lastmod vs. el último commit real que tocó el archivo ──
 # Se usa git log (no el mtime del filesystem) porque un `git clone` fresco no
 # preserva las fechas de edición originales — el mtime sería siempre "hoy".

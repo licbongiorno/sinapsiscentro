@@ -89,3 +89,6 @@ Sede única en Calle 27 Nº3907 esquina 139, Berazategui (provincia de Buenos Ai
 - Perfil en Google Maps (reseñas y cómo llegar): https://maps.google.com/?cid=5930275738289020809
 - Dejar una reseña en Google: https://g.page/r/CYmf1TBdkkxSEBM/review
 - [Sitio completo](https://sinapsiscentro.com.ar/)
+- [Contenido completo en texto plano (llms-full.txt)](https://sinapsiscentro.com.ar/llms-full.txt): ficha, servicios con su contenido, cómo empezar, enfoque, preguntas frecuentes y contacto.
+
+Centro Sinapsis no es un servicio de urgencias: ante una emergencia, acudir a la guardia del hospital más cercano.

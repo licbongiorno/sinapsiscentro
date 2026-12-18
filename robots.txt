@@ -1,4 +1,19 @@
+# Centro Sinapsis — todo el sitio es público.
 User-agent: *
+Allow: /
+
+# Rastreadores de buscadores y asistentes con IA: permitidos de forma explícita.
+# Resumen para modelos de lenguaje: /llms.txt · contenido completo: /llms-full.txt
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://sinapsiscentro.com.ar/sitemap.xml

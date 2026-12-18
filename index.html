@@ -19,6 +19,12 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
   <!-- SEO -->
   <meta name="description" content="Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.">
   <link rel="canonical" href="https://sinapsiscentro.com.ar/">
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Berazategui, Buenos Aires">
+  <meta name="geo.position" content="-34.76;-58.21">
+  <meta name="ICBM" content="-34.76, -58.21">
+  <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms.txt" title="Resumen del sitio para modelos de lenguaje (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://sinapsiscentro.com.ar/llms-full.txt" title="Contenido completo del sitio en texto plano (llms-full.txt)">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -84,6 +90,19 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
     "photo": [{"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp", "caption": "Fachada de Centro Sinapsis en Calle 27 Nº3907 esquina 139, Berazategui.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-recepcion-sala-de-espera-1500.webp", "caption": "Recepción y sala de espera de Centro Sinapsis.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-sala-de-espera-rincon-infantil-1500.webp", "caption": "Rincón infantil de la sala de espera, con mesita, sillitas y juguete didáctico.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-infantil-1500.webp", "caption": "Consultorio infantil con mesa, sillas y material de juego para los más chicos.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-2-1500.webp", "caption": "Consultorio con escritorio, sillas y alfombra.", "width": 1500, "height": 1000}, {"@type": "ImageObject", "contentUrl": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-consultorio-1500.webp", "caption": "Consultorio para la atención individual.", "width": 1500, "height": 1000}],
     "telephone": "+5491168567160",
     "email": "sinapsisdatos@gmail.com",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "turnos y consultas",
+      "telephone": "+5491168567160",
+      "email": "sinapsisdatos@gmail.com",
+      "url": "https://wa.me/5491168567160",
+      "availableLanguage": "es",
+      "areaServed": "AR",
+      "hoursAvailable": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "20:00" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+      ]
+    },
     "areaServed": [
       { "@type": "City", "name": "Berazategui" },
       { "@type": "City", "name": "Quilmes" },
@@ -179,11 +198,36 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
   }
   </script>
 
+  <!-- La home como página: conecta sitio, centro, FAQ y los fragmentos que conviene leer en voz alta. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": "https://sinapsiscentro.com.ar/#webpage",
+    "url": "https://sinapsiscentro.com.ar/",
+    "name": "Centro interdisciplinario en Berazategui, Zona Sur | Sinapsis",
+    "description": "Centro interdisciplinario en Berazategui: psicología, psicopedagogía, fonoaudiología, terapia ocupacional, kinesiología y evaluaciones. Con y sin CUD.",
+    "inLanguage": "es-AR",
+    "isPartOf": { "@id": "https://sinapsiscentro.com.ar/#website" },
+    "about": { "@id": "https://sinapsiscentro.com.ar/#organization" },
+    "mainEntity": { "@id": "https://sinapsiscentro.com.ar/#organization" },
+    "author": { "@id": "https://sinapsiscentro.com.ar/#organization" },
+    "publisher": { "@id": "https://sinapsiscentro.com.ar/#organization" },
+    "hasPart": { "@id": "https://sinapsiscentro.com.ar/#faq" },
+    "primaryImageOfPage": "https://sinapsiscentro.com.ar/img/centro/centro-sinapsis-berazategui-fachada-1500.webp",
+    "lastReviewed": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".hero-facts", "#ficha .ficha-datos"] }
+  }
+  </script>
+
   <!-- FAQ (mismas preguntas y respuestas de la sección #faq) para aparecer con desplegable en la búsqueda de Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": "https://sinapsiscentro.com.ar/#faq",
+    "isPartOf": { "@id": "https://sinapsiscentro.com.ar/#webpage" },
     "mainEntity": [
       {
         "@type": "Question",
@@ -193,17 +237,17 @@ try{var mm=window.matchMedia;if(!(mm&&mm("(prefers-reduced-motion: reduce)").mat
       {
         "@type": "Question",
         "name": "¿Atienden obras sociales y prepagas?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Podés consultar con cualquier obra social o prepaga por reintegro: abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra página de coberturas por discapacidad." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí, por reintegro: podés consultar con cualquier obra social o prepaga. Abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra página de coberturas por discapacidad." }
       },
       {
         "@type": "Question",
         "name": "¿Qué pasa si mi hijo/a tiene CUD?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Lo atendemos: trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo." }
       },
       {
         "@type": "Question",
         "name": "¿Cómo sé qué profesional me corresponde?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Eso es exactamente lo que resolvemos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No hace falta que lo sepas de antemano: lo definimos juntos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento." }
       },
       {
         "@type": "Question",
@@ -2102,21 +2146,21 @@ footer { background: #050f17; padding: 72px 6% 34px; }
         ¿Atienden obras sociales y prepagas?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Podés consultar con cualquier obra social o prepaga por reintegro: abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra <a href="obras-sociales-prepagas.html">página de coberturas por discapacidad</a>.</p></div>
+      <div class="faq-a"><p>Sí, por reintegro: podés consultar con cualquier obra social o prepaga. Abonás la sesión, te damos la factura correspondiente, y la presentás en tu obra social para que te reintegre el total o una parte, según las condiciones de tu plan. Si tenés CUD, consultá nuestra <a href="obras-sociales-prepagas.html">página de coberturas por discapacidad</a>.</p></div>
     </div>
     <div class="faq-item rv from-bottom d3">
       <button class="faq-q">
         ¿Qué pasa si mi hijo/a tiene CUD?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo.</p></div>
+      <div class="faq-a"><p>Lo atendemos: trabajamos con y sin CUD. Si ya lo tiene, te ayudamos a que la cobertura funcione sin vueltas. Y si todavía no lo tramitaron, te acompañamos a entender cómo hacerlo.</p></div>
     </div>
     <div class="faq-item rv from-bottom d1">
       <button class="faq-q">
         ¿Cómo sé qué profesional me corresponde?
         <span class="faq-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
-      <div class="faq-a"><p>Eso es exactamente lo que resolvemos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento.</p></div>
+      <div class="faq-a"><p>No hace falta que lo sepas de antemano: lo definimos juntos en la primera entrevista. Escuchamos tu situación y te derivamos al profesional o profesionales más indicados dentro de nuestro equipo, o te orientamos si hace falta otro tipo de acompañamiento.</p></div>
     </div>
     <div class="faq-item rv from-bottom d2">
       <button class="faq-q">
