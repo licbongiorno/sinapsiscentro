@@ -17,8 +17,8 @@ CHEVRON = '<span class="svc-faq-icon"><svg viewBox="0 0 24 24" width="14" height
 
 FUENTES = {
     "oms_tea": ("Organización Mundial de la Salud (OMS) — Autismo", "https://www.who.int/es/news-room/fact-sheets/detail/autism-spectrum-disorders"),
-    "cdc_actearly": ("CDC — Aprenda los signos. Reaccione pronto.", "https://www.cdc.gov/ncbddd/spanish/actearly/index.html"),
-    "cdc_hitos": ("CDC — Indicadores del desarrollo por edad", "https://www.cdc.gov/ncbddd/spanish/actearly/milestones/index.html"),
+    "cdc_actearly": ("CDC — Aprenda los signos. Reaccione pronto.", "https://www.cdc.gov/act-early/es/index.html"),
+    "cdc_hitos": ("CDC — Indicadores del desarrollo por edad", "https://www.cdc.gov/act-early/es/milestones/index.html"),
     "medline_tea": ("MedlinePlus (Biblioteca Nacional de Medicina de EE.UU.) — Trastorno del espectro autista", "https://medlineplus.gov/spanish/autismspectrumdisorder.html"),
     "medline_tdah": ("MedlinePlus — Trastorno por déficit de atención e hiperactividad", "https://medlineplus.gov/spanish/attentiondeficithyperactivitydisorder.html"),
     "cdc_tdah": ("CDC — TDAH", "https://www.cdc.gov/adhd/es/index.html"),
